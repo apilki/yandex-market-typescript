@@ -47,6 +47,8 @@ exports.OrderPaymentMethodTypeToJSON = OrderPaymentMethodTypeToJSON;
  *
  *   * `DIGITAL_RUBLE` - Цифровой рубль.
  *
+ *   * `CERTIFICATE` - Оплата сертификатом.
+ *
  *
  * * Значения, если выбрана оплата при получении заказа (`"paymentType": "POSTPAID"`):
  *
@@ -93,6 +95,7 @@ exports.OrderPaymentMethodType = {
     BNPL_TBYB: 'BNPL_TBYB',
     BNPL_TBC: 'BNPL_TBC',
     DIGITAL_RUBLE: 'DIGITAL_RUBLE',
+    CERTIFICATE: 'CERTIFICATE',
     UNKNOWN: 'UNKNOWN'
 };
 function instanceOfOrderPaymentMethodType(value) {

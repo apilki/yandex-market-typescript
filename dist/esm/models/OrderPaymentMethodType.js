@@ -40,6 +40,8 @@
  *
  *   * `DIGITAL_RUBLE` - Цифровой рубль.
  *
+ *   * `CERTIFICATE` - Оплата сертификатом.
+ *
  *
  * * Значения, если выбрана оплата при получении заказа (`"paymentType": "POSTPAID"`):
  *
@@ -86,6 +88,7 @@ export const OrderPaymentMethodType = {
     BNPL_TBYB: 'BNPL_TBYB',
     BNPL_TBC: 'BNPL_TBC',
     DIGITAL_RUBLE: 'DIGITAL_RUBLE',
+    CERTIFICATE: 'CERTIFICATE',
     UNKNOWN: 'UNKNOWN'
 };
 export function instanceOfOrderPaymentMethodType(value) {
