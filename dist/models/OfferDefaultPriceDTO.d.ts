@@ -19,7 +19,7 @@ export interface OfferDefaultPriceDTO {
     /**
      * Минимальная цена товара для попадания в акцию «Бестселлеры Маркета». Подробнее об этом способе участия читайте [в Справке Маркета для продавцов](https://yandex.ru/support/marketplace/ru/marketing/promos/market/bestsellers#minimum).
      *
-     * Передается в методе POST v2/businesses/{businessId}/offer-prices/updates.
+     * Чтобы установить минимум, передайте `price.minimumForBestseller` вместе с общей ценой товара методом POST v3/businesses/{businessId}/offer-prices/update.
      *
      * @type {number}
      * @memberof OfferDefaultPriceDTO
@@ -28,7 +28,7 @@ export interface OfferDefaultPriceDTO {
     /**
      * Признак того, что товар не попадает в акцию «Бестселлеры Маркета». Подробнее об акции читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/marketing/promos/market/bestsellers).
      *
-     * Если значение `true`, в методе POST v2/businesses/{businessId}/offer-prices/updates параметр `minimumForBestseller` игнорируется.
+     * Если значение `true`, в ответе этого метода поле `minimumForBestseller` отсутствует, даже если вы передали минимальную цену для товара.
      *
      * @type {boolean}
      * @memberof OfferDefaultPriceDTO

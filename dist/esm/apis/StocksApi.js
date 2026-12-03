@@ -21,7 +21,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 import * as runtime from '../runtime';
-import { EmptyApiResponseFromJSON, GetStocksOnPartnerWarehousesRequestToJSON, GetStocksOnPartnerWarehousesResponseFromJSON, GetWarehouseStocksRequestToJSON, GetWarehouseStocksResponseFromJSON, UpdateStocksOnWarehousesRequestToJSON, UpdateStocksRequestToJSON, } from '../models/index';
+import { EmptyApiResponseFromJSON, GetStocksOnPartnerWarehousesRequestToJSON, GetStocksOnPartnerWarehousesResponseFromJSON, GetWarehouseStocksRequestToJSON, GetWarehouseStocksResponseFromJSON, UpdateOfferStocksRequestToJSON, UpdateOfferStocksResponseFromJSON, UpdateStocksOnWarehousesRequestToJSON, UpdateStocksRequestToJSON, } from '../models/index';
 /**
  *
  */
@@ -120,8 +120,51 @@ export class StocksApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  {% note warning \"Когда использовать этот метод\" %}  Метод актуален только для кабинетов с группами складов. Если в кабинете нет групп складов, используйте метод POST v3/businesses/{businessId}/offers/stocks/update. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  Для группы складов передавайте остатки только для **одного любого склада**. Информация для остальных складов в этой группе обновится автоматически.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
+     * {% include notitle access %}  Передает остатки товаров на самостоятельных складах и в группах складов. Оба типа обновлений можно передать в одном запросе.  Для самостоятельного склада укажите `partnerWarehouseId`. Возьмите значение `result.warehouses[].id` из ответа метода POST v3/businesses/{businessId}/warehouses.  Для группы складов укажите `campaignId` одного из ее магазинов. Остаток обновится на всех складах группы. Если указать `partnerWarehouseId` склада из группы, элемент отклоняется с кодом `GROUPED_WAREHOUSE`.  В `offerId` передавайте SKU товара так, как он указан в вашем каталоге. Например, `557722` и `0557722` — разные SKU.  Если один товар указан несколько раз для одного склада, все конфликтующие элементы отклоняются. Это правило действует и для разных магазинов одной группы. Остальные элементы принимаются независимо.  Если тело запроса или любой элемент `offers` не соответствует схеме запроса, метод отклоняет весь запрос с кодом `400`. Это относится, например, к отсутствующему `offerId`, отрицательному `count` и списку `offers` длиннее 2 000 элементов.  Если запрос прошел проверку по схеме, ответ содержит только элементы, отклоненные при обработке, в `result.rejectedOffers`. Метод возвращает `200`, даже если отклонены все элементы. Например, если отправить только `SKU-2` из примера запроса, пример ответа показывает полное отклонение.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Ответ подтверждает прием изменений в обработку. Остатки появятся в каталоге в течение нескольких минут. Для проверки используйте POST v3/businesses/{businessId}/offers/stocks для самостоятельных складов и POST v2/campaigns/{campaignId}/offers/stocks для групп.  {% endnote %}  {% include notitle limit %}
+     * Передача остатков на складах и в группах складов
+     */
+    updateOfferStocksRaw(requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function* () {
+            if (requestParameters['businessId'] == null) {
+                throw new runtime.RequiredError('businessId', 'Required parameter "businessId" was null or undefined when calling updateOfferStocks().');
+            }
+            if (requestParameters['updateOfferStocksRequest'] == null) {
+                throw new runtime.RequiredError('updateOfferStocksRequest', 'Required parameter "updateOfferStocksRequest" was null or undefined when calling updateOfferStocks().');
+            }
+            const queryParameters = {};
+            const headerParameters = {};
+            headerParameters['Content-Type'] = 'application/json';
+            if (this.configuration && this.configuration.apiKey) {
+                headerParameters["Api-Key"] = yield this.configuration.apiKey("Api-Key"); // ApiKey authentication
+            }
+            if (this.configuration && this.configuration.accessToken) {
+                // oauth required
+                headerParameters["Authorization"] = yield this.configuration.accessToken("OAuth", ["market:partner-api"]);
+            }
+            const response = yield this.request({
+                path: `/v4/businesses/{businessId}/offers/stocks/update`.replace(`{${"businessId"}}`, encodeURIComponent(String(requestParameters['businessId']))),
+                method: 'POST',
+                headers: headerParameters,
+                query: queryParameters,
+                body: UpdateOfferStocksRequestToJSON(requestParameters['updateOfferStocksRequest']),
+            }, initOverrides);
+            return new runtime.JSONApiResponse(response, (jsonValue) => UpdateOfferStocksResponseFromJSON(jsonValue));
+        });
+    }
+    /**
+     * {% include notitle access %}  Передает остатки товаров на самостоятельных складах и в группах складов. Оба типа обновлений можно передать в одном запросе.  Для самостоятельного склада укажите `partnerWarehouseId`. Возьмите значение `result.warehouses[].id` из ответа метода POST v3/businesses/{businessId}/warehouses.  Для группы складов укажите `campaignId` одного из ее магазинов. Остаток обновится на всех складах группы. Если указать `partnerWarehouseId` склада из группы, элемент отклоняется с кодом `GROUPED_WAREHOUSE`.  В `offerId` передавайте SKU товара так, как он указан в вашем каталоге. Например, `557722` и `0557722` — разные SKU.  Если один товар указан несколько раз для одного склада, все конфликтующие элементы отклоняются. Это правило действует и для разных магазинов одной группы. Остальные элементы принимаются независимо.  Если тело запроса или любой элемент `offers` не соответствует схеме запроса, метод отклоняет весь запрос с кодом `400`. Это относится, например, к отсутствующему `offerId`, отрицательному `count` и списку `offers` длиннее 2 000 элементов.  Если запрос прошел проверку по схеме, ответ содержит только элементы, отклоненные при обработке, в `result.rejectedOffers`. Метод возвращает `200`, даже если отклонены все элементы. Например, если отправить только `SKU-2` из примера запроса, пример ответа показывает полное отклонение.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Ответ подтверждает прием изменений в обработку. Остатки появятся в каталоге в течение нескольких минут. Для проверки используйте POST v3/businesses/{businessId}/offers/stocks для самостоятельных складов и POST v2/campaigns/{campaignId}/offers/stocks для групп.  {% endnote %}  {% include notitle limit %}
+     * Передача остатков на складах и в группах складов
+     */
+    updateOfferStocks(businessId, updateOfferStocksRequest, initOverrides) {
+        return __awaiter(this, void 0, void 0, function* () {
+            const response = yield this.updateOfferStocksRaw({ businessId: businessId, updateOfferStocksRequest: updateOfferStocksRequest }, initOverrides);
+            return yield response.value();
+        });
+    }
+    /**
+     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  {% note warning \"Когда использовать этот метод\" %}  Этот метод подходит только для кабинетов с группами складов. Для передачи остатков на самостоятельных складах и в группах используйте POST v4/businesses/{businessId}/offers/stocks/update. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  Для группы складов передавайте остатки только для **одного любого склада**. Информация для остальных складов в этой группе обновится автоматически.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
      * Передача информации об остатках
+     * @deprecated
      */
     updateStocksRaw(requestParameters, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -152,8 +195,9 @@ export class StocksApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  {% note warning \"Когда использовать этот метод\" %}  Метод актуален только для кабинетов с группами складов. Если в кабинете нет групп складов, используйте метод POST v3/businesses/{businessId}/offers/stocks/update. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  Для группы складов передавайте остатки только для **одного любого склада**. Информация для остальных складов в этой группе обновится автоматически.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
+     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  {% note warning \"Когда использовать этот метод\" %}  Этот метод подходит только для кабинетов с группами складов. Для передачи остатков на самостоятельных складах и в группах используйте POST v4/businesses/{businessId}/offers/stocks/update. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  Для группы складов передавайте остатки только для **одного любого склада**. Информация для остальных складов в этой группе обновится автоматически.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
      * Передача информации об остатках
+     * @deprecated
      */
     updateStocks(campaignId, updateStocksRequest, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -162,8 +206,9 @@ export class StocksApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  {% note warning \"Метод подходит, только если в кабинете нет групп складов\" %}  Если в кабинете есть группы складов, используйте метод PUT v2/campaigns/{campaignId}/offers/stocks. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
+     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  {% note warning \"Метод подходит, только если в кабинете нет групп складов\" %}  Для передачи остатков на самостоятельных складах и в группах используйте POST v4/businesses/{businessId}/offers/stocks/update. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
      * Передача информации об остатках
+     * @deprecated
      */
     updateStocksOnPartnerWarehousesRaw(requestParameters, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -194,8 +239,9 @@ export class StocksApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  {% note warning \"Метод подходит, только если в кабинете нет групп складов\" %}  Если в кабинете есть группы складов, используйте метод PUT v2/campaigns/{campaignId}/offers/stocks. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
+     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  {% note warning \"Метод подходит, только если в кабинете нет групп складов\" %}  Для передачи остатков на самостоятельных складах и в группах используйте POST v4/businesses/{businessId}/offers/stocks/update. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
      * Передача информации об остатках
+     * @deprecated
      */
     updateStocksOnPartnerWarehouses(businessId, updateStocksOnWarehousesRequest, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {

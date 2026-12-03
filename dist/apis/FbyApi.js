@@ -1858,7 +1858,7 @@ class FbyApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной для всех магазинов кабинета.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/businesses/{businessId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v2/businesses/{businessId}/offer-prices/updates.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
+     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной для всех магазинов кабинета.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/businesses/{businessId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v3/businesses/{businessId}/offer-prices/update. Для общей цены не передавайте `campaignId` в элементе `offers`.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Список товаров, находящихся в карантине по цене в кабинете
      */
     getBusinessQuarantineOffersRaw(requestParameters, initOverrides) {
@@ -1896,7 +1896,7 @@ class FbyApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной для всех магазинов кабинета.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/businesses/{businessId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v2/businesses/{businessId}/offer-prices/updates.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
+     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной для всех магазинов кабинета.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/businesses/{businessId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v3/businesses/{businessId}/offer-prices/update. Для общей цены не передавайте `campaignId` в элементе `offers`.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Список товаров, находящихся в карантине по цене в кабинете
      */
     getBusinessQuarantineOffers(businessId, getQuarantineOffersRequest, pageToken, limit, initOverrides) {
@@ -2028,7 +2028,7 @@ class FbyApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной в заданном магазине.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/campaigns/{campaignId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v2/campaigns/{campaignId}/offer-prices/updates.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
+     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной в заданном магазине.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/campaigns/{campaignId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v3/businesses/{businessId}/offer-prices/update. Для цены магазина укажите его `campaignId` в элементе `offers`.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Список товаров, находящихся в карантине по цене в магазине
      */
     getCampaignQuarantineOffersRaw(requestParameters, initOverrides) {
@@ -2066,7 +2066,7 @@ class FbyApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной в заданном магазине.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/campaigns/{campaignId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v2/campaigns/{campaignId}/offer-prices/updates.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
+     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной в заданном магазине.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/campaigns/{campaignId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v3/businesses/{businessId}/offer-prices/update. Для цены магазина укажите его `campaignId` в элементе `offers`.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Список товаров, находящихся в карантине по цене в магазине
      */
     getCampaignQuarantineOffers(campaignId, getQuarantineOffersRequest, pageToken, limit, initOverrides) {
@@ -4608,6 +4608,7 @@ class FbyApi extends runtime.BaseAPI {
     /**
      * {% include notitle access %}  Устанавливает цены, которые действуют во всех магазинах. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  При необходимости передавайте НДС с помощью параметра `vat` в запросе POST v2/campaigns/{campaignId}/offers/update.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Установка цен на товары для всех магазинов
+     * @deprecated
      */
     updateBusinessPricesRaw(requestParameters, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -4640,6 +4641,7 @@ class FbyApi extends runtime.BaseAPI {
     /**
      * {% include notitle access %}  Устанавливает цены, которые действуют во всех магазинах. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  При необходимости передавайте НДС с помощью параметра `vat` в запросе POST v2/campaigns/{campaignId}/offers/update.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Установка цен на товары для всех магазинов
+     * @deprecated
      */
     updateBusinessPrices(businessId, updateBusinessPricesRequest, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -4948,8 +4950,51 @@ class FbyApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Устанавливает цены на товары в магазине. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  {% note warning \"Метод только для отдельных магазинов\" %}  Вам доступен этот метод, если в кабинете продавца на Маркете есть возможность установить уникальные цены в отдельных магазинах. Как это проверить — в методе POST v2/businesses/{businessId}/settings в параметре `onlyDefaultPrice` возвращается значение `false`.  В ином случае используйте метод управления ценами, которые действуют во всех магазинах, — POST v2/businesses/{businessId}/offer-prices/updates.  {% endnote %}  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
+     * {% include notitle access %}  Устанавливает общие цены товаров в кабинете и собственные цены отдельных магазинов. В одном запросе можно передать цены для разных магазинов и общие цены.  Для общей цены не передавайте `campaignId` в элементе `offers`. Для собственной цены магазина укажите его `campaignId`. Для одного товара можно передать несколько элементов с разными целями обновления: общую цену и цены в разных магазинах.  Если у элемента есть ошибки, все его изменения отклоняются. Остальные элементы принимаются независимо, в том числе другие цены того же товара. Ответ содержит только отклоненные элементы в `result.rejectedOffers` и возвращается с кодом `200`, даже если отклонены все элементы. Для каждого отклоненного элемента возвращается непустой список `errors` с кодами ошибок и, если есть, их описаниями.  Ошибки бизнес-проверок цены, НДС и доступности магазина возвращаются в `rejectedOffers`.  Если магазин использует только общие цены, изменение его собственной цены отклоняется. Общие цены и цены других магазинов из того же запроса обрабатываются независимо. Если кабинет заблокирован из-за переноса магазина в другой кабинет, метод возвращает `423` для всего запроса. В этом случае ни один элемент не принимается в обработку.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Ответ подтверждает прием изменений в обработку. Он не подтверждает, что цены уже применились. Это занимает до нескольких минут. Для проверки цены конкретных товаров используйте POST v2/businesses/{businessId}/offer-prices или POST v2/campaigns/{campaignId}/offer-prices.  {% endnote %}  {% include notitle limit %}
+     * Установка общих цен и цен в отдельных магазинах
+     */
+    updateOfferPricesRaw(requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function* () {
+            if (requestParameters['businessId'] == null) {
+                throw new runtime.RequiredError('businessId', 'Required parameter "businessId" was null or undefined when calling updateOfferPrices().');
+            }
+            if (requestParameters['updateOfferPricesRequest'] == null) {
+                throw new runtime.RequiredError('updateOfferPricesRequest', 'Required parameter "updateOfferPricesRequest" was null or undefined when calling updateOfferPrices().');
+            }
+            const queryParameters = {};
+            const headerParameters = {};
+            headerParameters['Content-Type'] = 'application/json';
+            if (this.configuration && this.configuration.apiKey) {
+                headerParameters["Api-Key"] = yield this.configuration.apiKey("Api-Key"); // ApiKey authentication
+            }
+            if (this.configuration && this.configuration.accessToken) {
+                // oauth required
+                headerParameters["Authorization"] = yield this.configuration.accessToken("OAuth", ["market:partner-api"]);
+            }
+            const response = yield this.request({
+                path: `/v3/businesses/{businessId}/offer-prices/update`.replace(`{${"businessId"}}`, encodeURIComponent(String(requestParameters['businessId']))),
+                method: 'POST',
+                headers: headerParameters,
+                query: queryParameters,
+                body: (0, index_1.UpdateOfferPricesRequestToJSON)(requestParameters['updateOfferPricesRequest']),
+            }, initOverrides);
+            return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.UpdateOfferPricesResponseFromJSON)(jsonValue));
+        });
+    }
+    /**
+     * {% include notitle access %}  Устанавливает общие цены товаров в кабинете и собственные цены отдельных магазинов. В одном запросе можно передать цены для разных магазинов и общие цены.  Для общей цены не передавайте `campaignId` в элементе `offers`. Для собственной цены магазина укажите его `campaignId`. Для одного товара можно передать несколько элементов с разными целями обновления: общую цену и цены в разных магазинах.  Если у элемента есть ошибки, все его изменения отклоняются. Остальные элементы принимаются независимо, в том числе другие цены того же товара. Ответ содержит только отклоненные элементы в `result.rejectedOffers` и возвращается с кодом `200`, даже если отклонены все элементы. Для каждого отклоненного элемента возвращается непустой список `errors` с кодами ошибок и, если есть, их описаниями.  Ошибки бизнес-проверок цены, НДС и доступности магазина возвращаются в `rejectedOffers`.  Если магазин использует только общие цены, изменение его собственной цены отклоняется. Общие цены и цены других магазинов из того же запроса обрабатываются независимо. Если кабинет заблокирован из-за переноса магазина в другой кабинет, метод возвращает `423` для всего запроса. В этом случае ни один элемент не принимается в обработку.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Ответ подтверждает прием изменений в обработку. Он не подтверждает, что цены уже применились. Это занимает до нескольких минут. Для проверки цены конкретных товаров используйте POST v2/businesses/{businessId}/offer-prices или POST v2/campaigns/{campaignId}/offer-prices.  {% endnote %}  {% include notitle limit %}
+     * Установка общих цен и цен в отдельных магазинах
+     */
+    updateOfferPrices(businessId, updateOfferPricesRequest, initOverrides) {
+        return __awaiter(this, void 0, void 0, function* () {
+            const response = yield this.updateOfferPricesRaw({ businessId: businessId, updateOfferPricesRequest: updateOfferPricesRequest }, initOverrides);
+            return yield response.value();
+        });
+    }
+    /**
+     * {% include notitle access %}  Устанавливает цены на товары в магазине. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  {% note warning \"Метод только для отдельных магазинов\" %}  Вам доступен этот метод, если в кабинете продавца на Маркете есть возможность установить уникальные цены в отдельных магазинах. Как это проверить — в методе POST v2/businesses/{businessId}/settings в параметре `onlyDefaultPrice` возвращается значение `false`.  Если доступны только общие цены, используйте POST v3/businesses/{businessId}/offer-prices/update. Передайте товар без `campaignId` в элементе `offers`.  {% endnote %}  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Установка цен на товары в конкретном магазине
+     * @deprecated
      */
     updatePricesRaw(requestParameters, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -4980,8 +5025,9 @@ class FbyApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Устанавливает цены на товары в магазине. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  {% note warning \"Метод только для отдельных магазинов\" %}  Вам доступен этот метод, если в кабинете продавца на Маркете есть возможность установить уникальные цены в отдельных магазинах. Как это проверить — в методе POST v2/businesses/{businessId}/settings в параметре `onlyDefaultPrice` возвращается значение `false`.  В ином случае используйте метод управления ценами, которые действуют во всех магазинах, — POST v2/businesses/{businessId}/offer-prices/updates.  {% endnote %}  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
+     * {% include notitle access %}  Устанавливает цены на товары в магазине. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  {% note warning \"Метод только для отдельных магазинов\" %}  Вам доступен этот метод, если в кабинете продавца на Маркете есть возможность установить уникальные цены в отдельных магазинах. Как это проверить — в методе POST v2/businesses/{businessId}/settings в параметре `onlyDefaultPrice` возвращается значение `false`.  Если доступны только общие цены, используйте POST v3/businesses/{businessId}/offer-prices/update. Передайте товар без `campaignId` в элементе `offers`.  {% endnote %}  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Установка цен на товары в конкретном магазине
+     * @deprecated
      */
     updatePrices(campaignId, updatePricesRequest, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {

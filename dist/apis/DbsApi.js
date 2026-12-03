@@ -2081,7 +2081,7 @@ class DbsApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной для всех магазинов кабинета.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/businesses/{businessId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v2/businesses/{businessId}/offer-prices/updates.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
+     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной для всех магазинов кабинета.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/businesses/{businessId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v3/businesses/{businessId}/offer-prices/update. Для общей цены не передавайте `campaignId` в элементе `offers`.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Список товаров, находящихся в карантине по цене в кабинете
      */
     getBusinessQuarantineOffersRaw(requestParameters, initOverrides) {
@@ -2119,7 +2119,7 @@ class DbsApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной для всех магазинов кабинета.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/businesses/{businessId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v2/businesses/{businessId}/offer-prices/updates.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
+     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной для всех магазинов кабинета.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/businesses/{businessId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v3/businesses/{businessId}/offer-prices/update. Для общей цены не передавайте `campaignId` в элементе `offers`.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Список товаров, находящихся в карантине по цене в кабинете
      */
     getBusinessQuarantineOffers(businessId, getQuarantineOffersRequest, pageToken, limit, initOverrides) {
@@ -2251,7 +2251,7 @@ class DbsApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной в заданном магазине.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/campaigns/{campaignId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v2/campaigns/{campaignId}/offer-prices/updates.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
+     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной в заданном магазине.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/campaigns/{campaignId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v3/businesses/{businessId}/offer-prices/update. Для цены магазина укажите его `campaignId` в элементе `offers`.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Список товаров, находящихся в карантине по цене в магазине
      */
     getCampaignQuarantineOffersRaw(requestParameters, initOverrides) {
@@ -2289,7 +2289,7 @@ class DbsApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной в заданном магазине.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/campaigns/{campaignId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v2/campaigns/{campaignId}/offer-prices/updates.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
+     * {% include notitle access %}  Возвращает список товаров, которые находятся в карантине по цене, установленной в заданном магазине.  Проверьте цену каждого из товаров, который попал в карантин. Если ошибки нет и цена правильная, подтвердите ее с помощью запроса POST v2/campaigns/{campaignId}/price-quarantine/confirm. Если цена в самом деле ошибочная, установите верную с помощью запроса POST v3/businesses/{businessId}/offer-prices/update. Для цены магазина укажите его `campaignId` в элементе `offers`.  {% note info \"Что такое карантин?\" %}  Товар попадает в карантин, если его цена меняется слишком резко или слишком сильно отличается от рыночной. [Подробнее](https://yandex.ru/support/marketplace/assortment/operations/prices.html#quarantine)  {% endnote %}  В запросе можно использовать фильтры.  Результаты возвращаются постранично.  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Список товаров, находящихся в карантине по цене в магазине
      */
     getCampaignQuarantineOffers(campaignId, getQuarantineOffersRequest, pageToken, limit, initOverrides) {
@@ -5447,6 +5447,7 @@ class DbsApi extends runtime.BaseAPI {
     /**
      * {% include notitle access %}  Устанавливает цены, которые действуют во всех магазинах. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  При необходимости передавайте НДС с помощью параметра `vat` в запросе POST v2/campaigns/{campaignId}/offers/update.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Установка цен на товары для всех магазинов
+     * @deprecated
      */
     updateBusinessPricesRaw(requestParameters, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -5479,6 +5480,7 @@ class DbsApi extends runtime.BaseAPI {
     /**
      * {% include notitle access %}  Устанавливает цены, которые действуют во всех магазинах. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  При необходимости передавайте НДС с помощью параметра `vat` в запросе POST v2/campaigns/{campaignId}/offers/update.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Установка цен на товары для всех магазинов
+     * @deprecated
      */
     updateBusinessPrices(businessId, updateBusinessPricesRequest, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -5832,6 +5834,90 @@ class DbsApi extends runtime.BaseAPI {
         });
     }
     /**
+     * {% include notitle access %}  Устанавливает общие цены товаров в кабинете и собственные цены отдельных магазинов. В одном запросе можно передать цены для разных магазинов и общие цены.  Для общей цены не передавайте `campaignId` в элементе `offers`. Для собственной цены магазина укажите его `campaignId`. Для одного товара можно передать несколько элементов с разными целями обновления: общую цену и цены в разных магазинах.  Если у элемента есть ошибки, все его изменения отклоняются. Остальные элементы принимаются независимо, в том числе другие цены того же товара. Ответ содержит только отклоненные элементы в `result.rejectedOffers` и возвращается с кодом `200`, даже если отклонены все элементы. Для каждого отклоненного элемента возвращается непустой список `errors` с кодами ошибок и, если есть, их описаниями.  Ошибки бизнес-проверок цены, НДС и доступности магазина возвращаются в `rejectedOffers`.  Если магазин использует только общие цены, изменение его собственной цены отклоняется. Общие цены и цены других магазинов из того же запроса обрабатываются независимо. Если кабинет заблокирован из-за переноса магазина в другой кабинет, метод возвращает `423` для всего запроса. В этом случае ни один элемент не принимается в обработку.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Ответ подтверждает прием изменений в обработку. Он не подтверждает, что цены уже применились. Это занимает до нескольких минут. Для проверки цены конкретных товаров используйте POST v2/businesses/{businessId}/offer-prices или POST v2/campaigns/{campaignId}/offer-prices.  {% endnote %}  {% include notitle limit %}
+     * Установка общих цен и цен в отдельных магазинах
+     */
+    updateOfferPricesRaw(requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function* () {
+            if (requestParameters['businessId'] == null) {
+                throw new runtime.RequiredError('businessId', 'Required parameter "businessId" was null or undefined when calling updateOfferPrices().');
+            }
+            if (requestParameters['updateOfferPricesRequest'] == null) {
+                throw new runtime.RequiredError('updateOfferPricesRequest', 'Required parameter "updateOfferPricesRequest" was null or undefined when calling updateOfferPrices().');
+            }
+            const queryParameters = {};
+            const headerParameters = {};
+            headerParameters['Content-Type'] = 'application/json';
+            if (this.configuration && this.configuration.apiKey) {
+                headerParameters["Api-Key"] = yield this.configuration.apiKey("Api-Key"); // ApiKey authentication
+            }
+            if (this.configuration && this.configuration.accessToken) {
+                // oauth required
+                headerParameters["Authorization"] = yield this.configuration.accessToken("OAuth", ["market:partner-api"]);
+            }
+            const response = yield this.request({
+                path: `/v3/businesses/{businessId}/offer-prices/update`.replace(`{${"businessId"}}`, encodeURIComponent(String(requestParameters['businessId']))),
+                method: 'POST',
+                headers: headerParameters,
+                query: queryParameters,
+                body: (0, index_1.UpdateOfferPricesRequestToJSON)(requestParameters['updateOfferPricesRequest']),
+            }, initOverrides);
+            return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.UpdateOfferPricesResponseFromJSON)(jsonValue));
+        });
+    }
+    /**
+     * {% include notitle access %}  Устанавливает общие цены товаров в кабинете и собственные цены отдельных магазинов. В одном запросе можно передать цены для разных магазинов и общие цены.  Для общей цены не передавайте `campaignId` в элементе `offers`. Для собственной цены магазина укажите его `campaignId`. Для одного товара можно передать несколько элементов с разными целями обновления: общую цену и цены в разных магазинах.  Если у элемента есть ошибки, все его изменения отклоняются. Остальные элементы принимаются независимо, в том числе другие цены того же товара. Ответ содержит только отклоненные элементы в `result.rejectedOffers` и возвращается с кодом `200`, даже если отклонены все элементы. Для каждого отклоненного элемента возвращается непустой список `errors` с кодами ошибок и, если есть, их описаниями.  Ошибки бизнес-проверок цены, НДС и доступности магазина возвращаются в `rejectedOffers`.  Если магазин использует только общие цены, изменение его собственной цены отклоняется. Общие цены и цены других магазинов из того же запроса обрабатываются независимо. Если кабинет заблокирован из-за переноса магазина в другой кабинет, метод возвращает `423` для всего запроса. В этом случае ни один элемент не принимается в обработку.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Ответ подтверждает прием изменений в обработку. Он не подтверждает, что цены уже применились. Это занимает до нескольких минут. Для проверки цены конкретных товаров используйте POST v2/businesses/{businessId}/offer-prices или POST v2/campaigns/{campaignId}/offer-prices.  {% endnote %}  {% include notitle limit %}
+     * Установка общих цен и цен в отдельных магазинах
+     */
+    updateOfferPrices(businessId, updateOfferPricesRequest, initOverrides) {
+        return __awaiter(this, void 0, void 0, function* () {
+            const response = yield this.updateOfferPricesRaw({ businessId: businessId, updateOfferPricesRequest: updateOfferPricesRequest }, initOverrides);
+            return yield response.value();
+        });
+    }
+    /**
+     * {% include notitle access %}  Передает остатки товаров на самостоятельных складах и в группах складов. Оба типа обновлений можно передать в одном запросе.  Для самостоятельного склада укажите `partnerWarehouseId`. Возьмите значение `result.warehouses[].id` из ответа метода POST v3/businesses/{businessId}/warehouses.  Для группы складов укажите `campaignId` одного из ее магазинов. Остаток обновится на всех складах группы. Если указать `partnerWarehouseId` склада из группы, элемент отклоняется с кодом `GROUPED_WAREHOUSE`.  В `offerId` передавайте SKU товара так, как он указан в вашем каталоге. Например, `557722` и `0557722` — разные SKU.  Если один товар указан несколько раз для одного склада, все конфликтующие элементы отклоняются. Это правило действует и для разных магазинов одной группы. Остальные элементы принимаются независимо.  Если тело запроса или любой элемент `offers` не соответствует схеме запроса, метод отклоняет весь запрос с кодом `400`. Это относится, например, к отсутствующему `offerId`, отрицательному `count` и списку `offers` длиннее 2 000 элементов.  Если запрос прошел проверку по схеме, ответ содержит только элементы, отклоненные при обработке, в `result.rejectedOffers`. Метод возвращает `200`, даже если отклонены все элементы. Например, если отправить только `SKU-2` из примера запроса, пример ответа показывает полное отклонение.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Ответ подтверждает прием изменений в обработку. Остатки появятся в каталоге в течение нескольких минут. Для проверки используйте POST v3/businesses/{businessId}/offers/stocks для самостоятельных складов и POST v2/campaigns/{campaignId}/offers/stocks для групп.  {% endnote %}  {% include notitle limit %}
+     * Передача остатков на складах и в группах складов
+     */
+    updateOfferStocksRaw(requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function* () {
+            if (requestParameters['businessId'] == null) {
+                throw new runtime.RequiredError('businessId', 'Required parameter "businessId" was null or undefined when calling updateOfferStocks().');
+            }
+            if (requestParameters['updateOfferStocksRequest'] == null) {
+                throw new runtime.RequiredError('updateOfferStocksRequest', 'Required parameter "updateOfferStocksRequest" was null or undefined when calling updateOfferStocks().');
+            }
+            const queryParameters = {};
+            const headerParameters = {};
+            headerParameters['Content-Type'] = 'application/json';
+            if (this.configuration && this.configuration.apiKey) {
+                headerParameters["Api-Key"] = yield this.configuration.apiKey("Api-Key"); // ApiKey authentication
+            }
+            if (this.configuration && this.configuration.accessToken) {
+                // oauth required
+                headerParameters["Authorization"] = yield this.configuration.accessToken("OAuth", ["market:partner-api"]);
+            }
+            const response = yield this.request({
+                path: `/v4/businesses/{businessId}/offers/stocks/update`.replace(`{${"businessId"}}`, encodeURIComponent(String(requestParameters['businessId']))),
+                method: 'POST',
+                headers: headerParameters,
+                query: queryParameters,
+                body: (0, index_1.UpdateOfferStocksRequestToJSON)(requestParameters['updateOfferStocksRequest']),
+            }, initOverrides);
+            return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.UpdateOfferStocksResponseFromJSON)(jsonValue));
+        });
+    }
+    /**
+     * {% include notitle access %}  Передает остатки товаров на самостоятельных складах и в группах складов. Оба типа обновлений можно передать в одном запросе.  Для самостоятельного склада укажите `partnerWarehouseId`. Возьмите значение `result.warehouses[].id` из ответа метода POST v3/businesses/{businessId}/warehouses.  Для группы складов укажите `campaignId` одного из ее магазинов. Остаток обновится на всех складах группы. Если указать `partnerWarehouseId` склада из группы, элемент отклоняется с кодом `GROUPED_WAREHOUSE`.  В `offerId` передавайте SKU товара так, как он указан в вашем каталоге. Например, `557722` и `0557722` — разные SKU.  Если один товар указан несколько раз для одного склада, все конфликтующие элементы отклоняются. Это правило действует и для разных магазинов одной группы. Остальные элементы принимаются независимо.  Если тело запроса или любой элемент `offers` не соответствует схеме запроса, метод отклоняет весь запрос с кодом `400`. Это относится, например, к отсутствующему `offerId`, отрицательному `count` и списку `offers` длиннее 2 000 элементов.  Если запрос прошел проверку по схеме, ответ содержит только элементы, отклоненные при обработке, в `result.rejectedOffers`. Метод возвращает `200`, даже если отклонены все элементы. Например, если отправить только `SKU-2` из примера запроса, пример ответа показывает полное отклонение.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Ответ подтверждает прием изменений в обработку. Остатки появятся в каталоге в течение нескольких минут. Для проверки используйте POST v3/businesses/{businessId}/offers/stocks для самостоятельных складов и POST v2/campaigns/{campaignId}/offers/stocks для групп.  {% endnote %}  {% include notitle limit %}
+     * Передача остатков на складах и в группах складов
+     */
+    updateOfferStocks(businessId, updateOfferStocksRequest, initOverrides) {
+        return __awaiter(this, void 0, void 0, function* () {
+            const response = yield this.updateOfferStocksRaw({ businessId: businessId, updateOfferStocksRequest: updateOfferStocksRequest }, initOverrides);
+            return yield response.value();
+        });
+    }
+    /**
      * {% include notitle access %}  {% note warning \"Если вы работаете по модели FBS\" %}  Используйте метод PUT v2/campaigns/{campaignId}/orders/{orderId}/boxes.  {% endnote %}  Удаляет один или несколько товаров из заказа, если магазин не может поставить их все.  Заказ должен находится в статусе `\"status\": \"PROCESSING\"` этапа обработки `\"substatus\": \"STARTED\"`. Изменить состав нельзя после передачи статуса `\"substatus\": \"READY_TO_SHIP\"`.  {% cut \"Уменьшить количество одинаковых товаров\" %}  Передайте обновленное значение в параметре `count`.  {% endcut %}  {% cut \"Удалить товар из заказа\" %}  Передайте значение `0` в параметре `count` или не передавайте `item`.  {% endcut %}  Нельзя удалить или уменьшить количество товара, если он:  * добавлен по акции; * составляет 99% стоимости заказа; * единственный товар в заказе.  В таком случае отмените заказ — в методе PUT v2/campaigns/{campaignId}/orders/{orderId}/status передайте статус заказа `CANCELLED` с причиной отмены `SHOP_FAILED`.  ### Как вернутся деньги {#money}    Если покупатель оплатил товар при оформлении, Маркет вернет ему деньги за удаленные из заказа товары в течение двух дней:    * при оплате банковской картой — с момента, когда магазин переведет заказ в статус `SHIPPED`;    * при оплате через :no-translate[Apple Pay] или :no-translate[Google Pay] — с момента, когда магазин удалит товар из заказа.  {% endcut %}  {% include notitle limit %}
      * Удаление товаров из заказа или уменьшение их числа
      */
@@ -6095,8 +6181,9 @@ class DbsApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Устанавливает цены на товары в магазине. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  {% note warning \"Метод только для отдельных магазинов\" %}  Вам доступен этот метод, если в кабинете продавца на Маркете есть возможность установить уникальные цены в отдельных магазинах. Как это проверить — в методе POST v2/businesses/{businessId}/settings в параметре `onlyDefaultPrice` возвращается значение `false`.  В ином случае используйте метод управления ценами, которые действуют во всех магазинах, — POST v2/businesses/{businessId}/offer-prices/updates.  {% endnote %}  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
+     * {% include notitle access %}  Устанавливает цены на товары в магазине. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  {% note warning \"Метод только для отдельных магазинов\" %}  Вам доступен этот метод, если в кабинете продавца на Маркете есть возможность установить уникальные цены в отдельных магазинах. Как это проверить — в методе POST v2/businesses/{businessId}/settings в параметре `onlyDefaultPrice` возвращается значение `false`.  Если доступны только общие цены, используйте POST v3/businesses/{businessId}/offer-prices/update. Передайте товар без `campaignId` в элементе `offers`.  {% endnote %}  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Установка цен на товары в конкретном магазине
+     * @deprecated
      */
     updatePricesRaw(requestParameters, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -6127,8 +6214,9 @@ class DbsApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Устанавливает цены на товары в магазине. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  {% note warning \"Метод только для отдельных магазинов\" %}  Вам доступен этот метод, если в кабинете продавца на Маркете есть возможность установить уникальные цены в отдельных магазинах. Как это проверить — в методе POST v2/businesses/{businessId}/settings в параметре `onlyDefaultPrice` возвращается значение `false`.  В ином случае используйте метод управления ценами, которые действуют во всех магазинах, — POST v2/businesses/{businessId}/offer-prices/updates.  {% endnote %}  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
+     * {% include notitle access %}  Устанавливает цены на товары в магазине. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  {% note warning \"Метод только для отдельных магазинов\" %}  Вам доступен этот метод, если в кабинете продавца на Маркете есть возможность установить уникальные цены в отдельных магазинах. Как это проверить — в методе POST v2/businesses/{businessId}/settings в параметре `onlyDefaultPrice` возвращается значение `false`.  Если доступны только общие цены, используйте POST v3/businesses/{businessId}/offer-prices/update. Передайте товар без `campaignId` в элементе `offers`.  {% endnote %}  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Установка цен на товары в конкретном магазине
+     * @deprecated
      */
     updatePrices(campaignId, updatePricesRequest, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -6179,8 +6267,9 @@ class DbsApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  {% note warning \"Когда использовать этот метод\" %}  Метод актуален только для кабинетов с группами складов. Если в кабинете нет групп складов, используйте метод POST v3/businesses/{businessId}/offers/stocks/update. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  Для группы складов передавайте остатки только для **одного любого склада**. Информация для остальных складов в этой группе обновится автоматически.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
+     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  {% note warning \"Когда использовать этот метод\" %}  Этот метод подходит только для кабинетов с группами складов. Для передачи остатков на самостоятельных складах и в группах используйте POST v4/businesses/{businessId}/offers/stocks/update. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  Для группы складов передавайте остатки только для **одного любого склада**. Информация для остальных складов в этой группе обновится автоматически.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
      * Передача информации об остатках
+     * @deprecated
      */
     updateStocksRaw(requestParameters, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -6211,8 +6300,9 @@ class DbsApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  {% note warning \"Когда использовать этот метод\" %}  Метод актуален только для кабинетов с группами складов. Если в кабинете нет групп складов, используйте метод POST v3/businesses/{businessId}/offers/stocks/update. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  Для группы складов передавайте остатки только для **одного любого склада**. Информация для остальных складов в этой группе обновится автоматически.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
+     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  {% note warning \"Когда использовать этот метод\" %}  Этот метод подходит только для кабинетов с группами складов. Для передачи остатков на самостоятельных складах и в группах используйте POST v4/businesses/{businessId}/offers/stocks/update. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  Для группы складов передавайте остатки только для **одного любого склада**. Информация для остальных складов в этой группе обновится автоматически.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
      * Передача информации об остатках
+     * @deprecated
      */
     updateStocks(campaignId, updateStocksRequest, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -6221,8 +6311,9 @@ class DbsApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  {% note warning \"Метод подходит, только если в кабинете нет групп складов\" %}  Если в кабинете есть группы складов, используйте метод PUT v2/campaigns/{campaignId}/offers/stocks. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
+     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  {% note warning \"Метод подходит, только если в кабинете нет групп складов\" %}  Для передачи остатков на самостоятельных складах и в группах используйте POST v4/businesses/{businessId}/offers/stocks/update. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
      * Передача информации об остатках
+     * @deprecated
      */
     updateStocksOnPartnerWarehousesRaw(requestParameters, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -6253,8 +6344,9 @@ class DbsApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  {% note warning \"Метод подходит, только если в кабинете нет групп складов\" %}  Если в кабинете есть группы складов, используйте метод PUT v2/campaigns/{campaignId}/offers/stocks. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
+     * {% include notitle access %}  Передает данные об остатках товаров на витрине.  Обязательно указывайте SKU **в точности** так, как он указан в каталоге. Например, _557722_ и _0557722_ — это два разных SKU.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  {% note warning \"Метод подходит, только если в кабинете нет групп складов\" %}  Для передачи остатков на самостоятельных складах и в группах используйте POST v4/businesses/{businessId}/offers/stocks/update. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  **Пошаговые инструкции**  * Передача остатков через API  {% include notitle limit %}
      * Передача информации об остатках
+     * @deprecated
      */
     updateStocksOnPartnerWarehouses(businessId, updateStocksOnWarehousesRequest, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {

@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { EmptyApiResponse, GetDefaultPricesRequest, GetDefaultPricesResponse, GetPricesByOfferIdsRequest, GetPricesByOfferIdsResponse, GetPricesResponse, UpdateBusinessPricesRequest, UpdatePricesRequest } from '../models/index';
+import type { EmptyApiResponse, GetDefaultPricesRequest, GetDefaultPricesResponse, GetPricesByOfferIdsRequest, GetPricesByOfferIdsResponse, GetPricesResponse, UpdateBusinessPricesRequest, UpdateOfferPricesRequest, UpdateOfferPricesResponse, UpdatePricesRequest } from '../models/index';
 export interface PricesApiGetDefaultPricesOperationRequest {
     businessId: number;
     pageToken?: string;
@@ -32,6 +32,10 @@ export interface PricesApiGetPricesByOfferIdsOperationRequest {
 export interface PricesApiUpdateBusinessPricesOperationRequest {
     businessId: number;
     updateBusinessPricesRequest: UpdateBusinessPricesRequest;
+}
+export interface PricesApiUpdateOfferPricesOperationRequest {
+    businessId: number;
+    updateOfferPricesRequest: UpdateOfferPricesRequest;
 }
 export interface PricesApiUpdatePricesOperationRequest {
     campaignId: number;
@@ -76,21 +80,35 @@ export declare class PricesApi extends runtime.BaseAPI {
     /**
      * {% include notitle access %}  Устанавливает цены, которые действуют во всех магазинах. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  При необходимости передавайте НДС с помощью параметра `vat` в запросе POST v2/campaigns/{campaignId}/offers/update.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Установка цен на товары для всех магазинов
+     * @deprecated
      */
     updateBusinessPricesRaw(requestParameters: PricesApiUpdateBusinessPricesOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmptyApiResponse>>;
     /**
      * {% include notitle access %}  Устанавливает цены, которые действуют во всех магазинах. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  При необходимости передавайте НДС с помощью параметра `vat` в запросе POST v2/campaigns/{campaignId}/offers/update.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Установка цен на товары для всех магазинов
+     * @deprecated
      */
     updateBusinessPrices(businessId: number, updateBusinessPricesRequest: UpdateBusinessPricesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EmptyApiResponse>;
     /**
-     * {% include notitle access %}  Устанавливает цены на товары в магазине. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  {% note warning \"Метод только для отдельных магазинов\" %}  Вам доступен этот метод, если в кабинете продавца на Маркете есть возможность установить уникальные цены в отдельных магазинах. Как это проверить — в методе POST v2/businesses/{businessId}/settings в параметре `onlyDefaultPrice` возвращается значение `false`.  В ином случае используйте метод управления ценами, которые действуют во всех магазинах, — POST v2/businesses/{businessId}/offer-prices/updates.  {% endnote %}  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
+     * {% include notitle access %}  Устанавливает общие цены товаров в кабинете и собственные цены отдельных магазинов. В одном запросе можно передать цены для разных магазинов и общие цены.  Для общей цены не передавайте `campaignId` в элементе `offers`. Для собственной цены магазина укажите его `campaignId`. Для одного товара можно передать несколько элементов с разными целями обновления: общую цену и цены в разных магазинах.  Если у элемента есть ошибки, все его изменения отклоняются. Остальные элементы принимаются независимо, в том числе другие цены того же товара. Ответ содержит только отклоненные элементы в `result.rejectedOffers` и возвращается с кодом `200`, даже если отклонены все элементы. Для каждого отклоненного элемента возвращается непустой список `errors` с кодами ошибок и, если есть, их описаниями.  Ошибки бизнес-проверок цены, НДС и доступности магазина возвращаются в `rejectedOffers`.  Если магазин использует только общие цены, изменение его собственной цены отклоняется. Общие цены и цены других магазинов из того же запроса обрабатываются независимо. Если кабинет заблокирован из-за переноса магазина в другой кабинет, метод возвращает `423` для всего запроса. В этом случае ни один элемент не принимается в обработку.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Ответ подтверждает прием изменений в обработку. Он не подтверждает, что цены уже применились. Это занимает до нескольких минут. Для проверки цены конкретных товаров используйте POST v2/businesses/{businessId}/offer-prices или POST v2/campaigns/{campaignId}/offer-prices.  {% endnote %}  {% include notitle limit %}
+     * Установка общих цен и цен в отдельных магазинах
+     */
+    updateOfferPricesRaw(requestParameters: PricesApiUpdateOfferPricesOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateOfferPricesResponse>>;
+    /**
+     * {% include notitle access %}  Устанавливает общие цены товаров в кабинете и собственные цены отдельных магазинов. В одном запросе можно передать цены для разных магазинов и общие цены.  Для общей цены не передавайте `campaignId` в элементе `offers`. Для собственной цены магазина укажите его `campaignId`. Для одного товара можно передать несколько элементов с разными целями обновления: общую цену и цены в разных магазинах.  Если у элемента есть ошибки, все его изменения отклоняются. Остальные элементы принимаются независимо, в том числе другие цены того же товара. Ответ содержит только отклоненные элементы в `result.rejectedOffers` и возвращается с кодом `200`, даже если отклонены все элементы. Для каждого отклоненного элемента возвращается непустой список `errors` с кодами ошибок и, если есть, их описаниями.  Ошибки бизнес-проверок цены, НДС и доступности магазина возвращаются в `rejectedOffers`.  Если магазин использует только общие цены, изменение его собственной цены отклоняется. Общие цены и цены других магазинов из того же запроса обрабатываются независимо. Если кабинет заблокирован из-за переноса магазина в другой кабинет, метод возвращает `423` для всего запроса. В этом случае ни один элемент не принимается в обработку.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Ответ подтверждает прием изменений в обработку. Он не подтверждает, что цены уже применились. Это занимает до нескольких минут. Для проверки цены конкретных товаров используйте POST v2/businesses/{businessId}/offer-prices или POST v2/campaigns/{campaignId}/offer-prices.  {% endnote %}  {% include notitle limit %}
+     * Установка общих цен и цен в отдельных магазинах
+     */
+    updateOfferPrices(businessId: number, updateOfferPricesRequest: UpdateOfferPricesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateOfferPricesResponse>;
+    /**
+     * {% include notitle access %}  Устанавливает цены на товары в магазине. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  {% note warning \"Метод только для отдельных магазинов\" %}  Вам доступен этот метод, если в кабинете продавца на Маркете есть возможность установить уникальные цены в отдельных магазинах. Как это проверить — в методе POST v2/businesses/{businessId}/settings в параметре `onlyDefaultPrice` возвращается значение `false`.  Если доступны только общие цены, используйте POST v3/businesses/{businessId}/offer-prices/update. Передайте товар без `campaignId` в элементе `offers`.  {% endnote %}  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Установка цен на товары в конкретном магазине
+     * @deprecated
      */
     updatePricesRaw(requestParameters: PricesApiUpdatePricesOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmptyApiResponse>>;
     /**
-     * {% include notitle access %}  Устанавливает цены на товары в магазине. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  {% note warning \"Метод только для отдельных магазинов\" %}  Вам доступен этот метод, если в кабинете продавца на Маркете есть возможность установить уникальные цены в отдельных магазинах. Как это проверить — в методе POST v2/businesses/{businessId}/settings в параметре `onlyDefaultPrice` возвращается значение `false`.  В ином случае используйте метод управления ценами, которые действуют во всех магазинах, — POST v2/businesses/{businessId}/offer-prices/updates.  {% endnote %}  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
+     * {% include notitle access %}  Устанавливает цены на товары в магазине. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос POST v2/businesses/{businessId}/offers/recommendations.  {% note warning \"Метод только для отдельных магазинов\" %}  Вам доступен этот метод, если в кабинете продавца на Маркете есть возможность установить уникальные цены в отдельных магазинах. Как это проверить — в методе POST v2/businesses/{businessId}/settings в параметре `onlyDefaultPrice` возвращается значение `false`.  Если доступны только общие цены, используйте POST v3/businesses/{businessId}/offer-prices/update. Передайте товар без `campaignId` в элементе `offers`.  {% endnote %}  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * Как изменить цены на товары  {% include notitle limit %}
      * Установка цен на товары в конкретном магазине
+     * @deprecated
      */
     updatePrices(campaignId: number, updatePricesRequest: UpdatePricesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EmptyApiResponse>;
 }

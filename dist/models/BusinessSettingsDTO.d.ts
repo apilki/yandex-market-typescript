@@ -24,12 +24,10 @@ export interface BusinessSettingsDTO {
      */
     warehouseModel?: BusinessWarehouseModelType;
     /**
-     * Управление ценами на товары:
+     * Определяет, какие цены можно установить методом POST v3/businesses/{businessId}/offer-prices/update.
      *
-     * * `false` — можно установить цену, которая действует:
-     *   * во всех магазинах кабинета — POST v2/businesses/{businessId}/offer-prices/updates;
-     *   * в конкретном магазине — POST v2/campaigns/{campaignId}/offer-prices/updates.
-     * * `true` — можно установить только цену, которая действует во всех магазинах кабинета, — POST v2/businesses/{businessId}/offer-prices/updates.
+     * * `true` — только общую цену для всех магазинов. Передайте товар без `campaignId` в элементе `offers`
+     * * `false` — общую цену или цену отдельного магазина. Для общей цены опустите `campaignId`, для цены магазина укажите его `campaignId` в элементе `offers`
      *
      * @type {boolean}
      * @memberof BusinessSettingsDTO
