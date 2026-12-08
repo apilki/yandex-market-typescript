@@ -33,8 +33,6 @@ export function instanceOfOrderDeliveryDTO(value) {
         return false;
     if (!('deliveryPartnerType' in value) || value['deliveryPartnerType'] === undefined)
         return false;
-    if (!('dates' in value) || value['dates'] === undefined)
-        return false;
     if (!('deliveryServiceId' in value) || value['deliveryServiceId'] === undefined)
         return false;
     return true;
@@ -53,7 +51,7 @@ export function OrderDeliveryDTOFromJSONTyped(json, ignoreDiscriminator) {
         'price': json['price'] == null ? undefined : json['price'],
         'deliveryPartnerType': OrderDeliveryPartnerTypeFromJSON(json['deliveryPartnerType']),
         'courier': json['courier'] == null ? undefined : OrderCourierDTOFromJSON(json['courier']),
-        'dates': OrderDeliveryDatesDTOFromJSON(json['dates']),
+        'dates': json['dates'] == null ? undefined : OrderDeliveryDatesDTOFromJSON(json['dates']),
         'region': json['region'] == null ? undefined : RegionDTOFromJSON(json['region']),
         'address': json['address'] == null ? undefined : OrderDeliveryAddressDTOFromJSON(json['address']),
         'vat': json['vat'] == null ? undefined : OrderVatTypeFromJSON(json['vat']),

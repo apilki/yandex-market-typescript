@@ -67,7 +67,7 @@ export interface BusinessOrderDeliveryDTO {
      * @type {BusinessOrderDeliveryDatesDTO}
      * @memberof BusinessOrderDeliveryDTO
      */
-    dates: BusinessOrderDeliveryDatesDTO;
+    dates?: BusinessOrderDeliveryDatesDTO;
     /**
      *
      * @type {BusinessOrderShipmentDTO}

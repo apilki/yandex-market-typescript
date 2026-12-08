@@ -86,7 +86,7 @@ export interface OrderDeliveryDTO {
      * @type {OrderDeliveryDatesDTO}
      * @memberof OrderDeliveryDTO
      */
-    dates: OrderDeliveryDatesDTO;
+    dates?: OrderDeliveryDatesDTO;
     /**
      *
      * @type {RegionDTO}

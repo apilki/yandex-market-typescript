@@ -34,8 +34,6 @@ export function instanceOfBusinessOrderDeliveryDTO(value) {
         return false;
     if (!('deliveryPartnerType' in value) || value['deliveryPartnerType'] === undefined)
         return false;
-    if (!('dates' in value) || value['dates'] === undefined)
-        return false;
     return true;
 }
 export function BusinessOrderDeliveryDTOFromJSON(json) {
@@ -52,7 +50,7 @@ export function BusinessOrderDeliveryDTOFromJSONTyped(json, ignoreDiscriminator)
         'warehouseId': json['warehouseId'] == null ? undefined : json['warehouseId'],
         'deliveryPartnerType': OrderDeliveryPartnerTypeFromJSON(json['deliveryPartnerType']),
         'dispatchType': json['dispatchType'] == null ? undefined : OrderDeliveryDispatchTypeFromJSON(json['dispatchType']),
-        'dates': BusinessOrderDeliveryDatesDTOFromJSON(json['dates']),
+        'dates': json['dates'] == null ? undefined : BusinessOrderDeliveryDatesDTOFromJSON(json['dates']),
         'shipment': json['shipment'] == null ? undefined : BusinessOrderShipmentDTOFromJSON(json['shipment']),
         'courier': json['courier'] == null ? undefined : BusinessOrderCourierDeliveryDTOFromJSON(json['courier']),
         'pickup': json['pickup'] == null ? undefined : BusinessOrderPickupDeliveryDTOFromJSON(json['pickup']),
