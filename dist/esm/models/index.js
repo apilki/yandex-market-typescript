@@ -544,6 +544,7 @@ export * from './OrdersStatsItemDTO';
 export * from './OrdersStatsItemStatusType';
 export * from './OrdersStatsOrderDTO';
 export * from './OrdersStatsOrderPaymentType';
+export * from './OrdersStatsOrderType';
 export * from './OrdersStatsPaymentDTO';
 export * from './OrdersStatsPaymentOrderDTO';
 export * from './OrdersStatsPaymentSourceType';

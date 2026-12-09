@@ -560,6 +560,7 @@ __exportStar(require("./OrdersStatsItemDTO"), exports);
 __exportStar(require("./OrdersStatsItemStatusType"), exports);
 __exportStar(require("./OrdersStatsOrderDTO"), exports);
 __exportStar(require("./OrdersStatsOrderPaymentType"), exports);
+__exportStar(require("./OrdersStatsOrderType"), exports);
 __exportStar(require("./OrdersStatsPaymentDTO"), exports);
 __exportStar(require("./OrdersStatsPaymentOrderDTO"), exports);
 __exportStar(require("./OrdersStatsPaymentSourceType"), exports);

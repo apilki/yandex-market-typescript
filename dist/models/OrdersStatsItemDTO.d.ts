@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 import type { OrdersStatsPriceDTO } from './OrdersStatsPriceDTO';
+import type { OrdersStatsOrderType } from './OrdersStatsOrderType';
 import type { OrdersStatsShopServiceType } from './OrdersStatsShopServiceType';
 import type { OrdersStatsDetailsDTO } from './OrdersStatsDetailsDTO';
 import type { OrdersStatsWarehouseDTO } from './OrdersStatsWarehouseDTO';
@@ -73,6 +74,12 @@ export interface OrdersStatsItemDTO {
      * @memberof OrdersStatsItemDTO
      */
     shopSku?: string;
+    /**
+     *
+     * @type {OrdersStatsOrderType}
+     * @memberof OrdersStatsItemDTO
+     */
+    orderType?: OrdersStatsOrderType;
     /**
      * Количество единиц товара или услуги магазина с учетом удаленных или отмененных единиц.
      *

@@ -18,6 +18,7 @@ exports.OrdersStatsItemDTOFromJSON = OrdersStatsItemDTOFromJSON;
 exports.OrdersStatsItemDTOFromJSONTyped = OrdersStatsItemDTOFromJSONTyped;
 exports.OrdersStatsItemDTOToJSON = OrdersStatsItemDTOToJSON;
 const OrdersStatsPriceDTO_1 = require("./OrdersStatsPriceDTO");
+const OrdersStatsOrderType_1 = require("./OrdersStatsOrderType");
 const OrdersStatsShopServiceType_1 = require("./OrdersStatsShopServiceType");
 const OrdersStatsDetailsDTO_1 = require("./OrdersStatsDetailsDTO");
 const OrdersStatsWarehouseDTO_1 = require("./OrdersStatsWarehouseDTO");
@@ -39,6 +40,7 @@ function OrdersStatsItemDTOFromJSONTyped(json, ignoreDiscriminator) {
         'shopServiceType': json['shopServiceType'] == null ? undefined : (0, OrdersStatsShopServiceType_1.OrdersStatsShopServiceTypeFromJSON)(json['shopServiceType']),
         'marketSku': json['marketSku'] == null ? undefined : json['marketSku'],
         'shopSku': json['shopSku'] == null ? undefined : json['shopSku'],
+        'orderType': json['orderType'] == null ? undefined : (0, OrdersStatsOrderType_1.OrdersStatsOrderTypeFromJSON)(json['orderType']),
         'count': json['count'] == null ? undefined : json['count'],
         'prices': json['prices'] == null ? undefined : (json['prices'].map(OrdersStatsPriceDTO_1.OrdersStatsPriceDTOFromJSON)),
         'warehouse': json['warehouse'] == null ? undefined : (0, OrdersStatsWarehouseDTO_1.OrdersStatsWarehouseDTOFromJSON)(json['warehouse']),
@@ -59,6 +61,7 @@ function OrdersStatsItemDTOToJSON(value) {
         'shopServiceType': (0, OrdersStatsShopServiceType_1.OrdersStatsShopServiceTypeToJSON)(value['shopServiceType']),
         'marketSku': value['marketSku'],
         'shopSku': value['shopSku'],
+        'orderType': (0, OrdersStatsOrderType_1.OrdersStatsOrderTypeToJSON)(value['orderType']),
         'count': value['count'],
         'prices': value['prices'] == null ? undefined : (value['prices'].map(OrdersStatsPriceDTO_1.OrdersStatsPriceDTOToJSON)),
         'warehouse': (0, OrdersStatsWarehouseDTO_1.OrdersStatsWarehouseDTOToJSON)(value['warehouse']),
