@@ -47,7 +47,7 @@ export interface BusinessOrderDTO {
      * @type {number}
      * @memberof BusinessOrderDTO
      */
-    campaignId: number;
+    campaignId?: number;
     /**
      *
      * @type {SellingProgramType}

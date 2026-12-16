@@ -58,6 +58,8 @@
  *
  *     * `INCORRECT_PERSONAL_DATA` — для заказа из-за рубежа указаны неправильные данные получателя, заказ не пройдет проверку на таможне.
  *
+ *     * `PAYMENT_ATTEMPT_REPLACED` — покупатель решил поменять тип оплаты, текущий зарезервированный заказ отменен.
+ *
  * * `TECHNICAL_ERROR` — техническая ошибка на стороне Маркета. Обратитесь в поддержку.
  *
  * Также могут возвращаться другие значения. Обрабатывать их не нужно.
@@ -189,6 +191,7 @@ export declare const OrderSubstatusType: {
     readonly AWAIT_USER_STEAM_FAST_URL: "AWAIT_USER_STEAM_FAST_URL";
     readonly USER_IDENTIFICATION_MISMATCH: "USER_IDENTIFICATION_MISMATCH";
     readonly PURCHASE_GROUP_THRESHOLD_NOT_REACHED_CANCELLED: "PURCHASE_GROUP_THRESHOLD_NOT_REACHED_CANCELLED";
+    readonly PAYMENT_ATTEMPT_REPLACED: "PAYMENT_ATTEMPT_REPLACED";
     readonly UNKNOWN: "UNKNOWN";
 };
 export type OrderSubstatusType = typeof OrderSubstatusType[keyof typeof OrderSubstatusType];

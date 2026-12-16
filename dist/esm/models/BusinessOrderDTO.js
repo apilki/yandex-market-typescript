@@ -28,8 +28,6 @@ import { BusinessOrderItemDTOFromJSON, BusinessOrderItemDTOToJSON, } from './Bus
 export function instanceOfBusinessOrderDTO(value) {
     if (!('orderId' in value) || value['orderId'] === undefined)
         return false;
-    if (!('campaignId' in value) || value['campaignId'] === undefined)
-        return false;
     if (!('status' in value) || value['status'] === undefined)
         return false;
     if (!('substatus' in value) || value['substatus'] === undefined)
@@ -57,7 +55,7 @@ export function BusinessOrderDTOFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'orderId': json['orderId'],
-        'campaignId': json['campaignId'],
+        'campaignId': json['campaignId'] == null ? undefined : json['campaignId'],
         'programType': json['programType'] == null ? undefined : SellingProgramTypeFromJSON(json['programType']),
         'externalOrderId': json['externalOrderId'] == null ? undefined : json['externalOrderId'],
         'status': OrderStatusTypeFromJSON(json['status']),

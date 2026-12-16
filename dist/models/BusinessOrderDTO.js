@@ -34,8 +34,6 @@ const BusinessOrderItemDTO_1 = require("./BusinessOrderItemDTO");
 function instanceOfBusinessOrderDTO(value) {
     if (!('orderId' in value) || value['orderId'] === undefined)
         return false;
-    if (!('campaignId' in value) || value['campaignId'] === undefined)
-        return false;
     if (!('status' in value) || value['status'] === undefined)
         return false;
     if (!('substatus' in value) || value['substatus'] === undefined)
@@ -63,7 +61,7 @@ function BusinessOrderDTOFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'orderId': json['orderId'],
-        'campaignId': json['campaignId'],
+        'campaignId': json['campaignId'] == null ? undefined : json['campaignId'],
         'programType': json['programType'] == null ? undefined : (0, SellingProgramType_1.SellingProgramTypeFromJSON)(json['programType']),
         'externalOrderId': json['externalOrderId'] == null ? undefined : json['externalOrderId'],
         'status': (0, OrderStatusType_1.OrderStatusTypeFromJSON)(json['status']),

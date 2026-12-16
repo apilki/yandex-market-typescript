@@ -1,6 +1,6 @@
 # @apilki/yandex-market — JavaScript/TypeScript client
 
-**Version: 0.14.0 · API as of 2026-12-12** <!-- штампуется пайплайном (github-distro); штамп ОДИН (EN), стандарт public-client-readme-standard -->
+**Version: 0.15.0 · API as of 2026-12-16** <!-- штампуется пайплайном (github-distro); штамп ОДИН (EN), стандарт public-client-readme-standard -->
 
 A **curated generated TypeScript client** for the Yandex Market Partner API —
 generated from the official API specification, with edge-cases and conflicts
