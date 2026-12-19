@@ -24,7 +24,7 @@ exports.ReportStatusTypeToJSON = ReportStatusTypeToJSON;
  * * `PENDING` — ожидает генерации.
  * * `PROCESSING` — генерируется.
  * * `FAILED` — во время генерации произошла ошибка.
- * * `DONE` — отчет или документ готов.
+ * * `DONE` — генерация завершена.
  *
  * @export
  */

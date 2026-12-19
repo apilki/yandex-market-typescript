@@ -16,7 +16,7 @@
  *
  * {% cut "Пример" %}
  *
- * ```json translate=no
+ * ~~~json translate=no
  * "params": [
  *   {
  *     "name": "Цвет для фильтра",
@@ -27,7 +27,7 @@
  *     "value": "Желтый"
  *   }
  * ]
- * ```
+ * ~~~
  *
  * {% endcut %}
  *

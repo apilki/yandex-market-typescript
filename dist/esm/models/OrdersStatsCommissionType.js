@@ -20,6 +20,7 @@
  * * `AUCTION_PROMOTION` — буст продаж с оплатой за продажи.
  * * `INSTALLMENT` — рассрочка. Не возвращается с 24 февраля 2022 года.
  * * `DELIVERY_TO_CUSTOMER` — доставка покупателю (FBY, FBS). Для DBS и Экспресс — если заказ возвращается через логистику Маркета.
+ * * `DELIVERY_TO_BUSINESS_CUSTOMER` — доставка товаров бизнесу.
  * * `EXPRESS_DELIVERY_TO_CUSTOMER` — экспресс-доставка покупателю (Экспресс).
  * * `AGENCY` — прием платежа покупателя.
  * * `AGENCY_COMMISSION_3PL` — услуги перевозки и ТЭО.
@@ -43,6 +44,7 @@ export const OrdersStatsCommissionType = {
     AUCTION_PROMOTION: 'AUCTION_PROMOTION',
     INSTALLMENT: 'INSTALLMENT',
     DELIVERY_TO_CUSTOMER: 'DELIVERY_TO_CUSTOMER',
+    DELIVERY_TO_BUSINESS_CUSTOMER: 'DELIVERY_TO_BUSINESS_CUSTOMER',
     EXPRESS_DELIVERY_TO_CUSTOMER: 'EXPRESS_DELIVERY_TO_CUSTOMER',
     AGENCY: 'AGENCY',
     AGENCY_COMMISSION_3PL: 'AGENCY_COMMISSION_3PL',

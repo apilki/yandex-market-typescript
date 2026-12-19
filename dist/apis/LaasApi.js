@@ -366,7 +366,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию PDF-файла со штрихкодами переданных товаров или товаров в указанной заявке на поставку.  Файл не получится сгенерировать, если в нем будет более 1 500 штрихкодов.  Узнать статус генерации и получить ссылку на готовый файл можно с помощью запроса GET v2/reports/info/{reportId}.  **Пошаговые инструкции**  * Получить файл со штрихкодами товаров в заявке * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Запускает генерацию PDF-файла со штрихкодами переданных товаров или товаров в указанной заявке на поставку.  Файл не получится сгенерировать, если в нем будет более 1 500 штрихкодов.  Узнать статус генерации и получить ссылку на готовый файл можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  **Пошаговые инструкции**  * Получить файл со штрихкодами товаров в заявке * Заказать отчёт или документ  {% include notitle limit %}
      * Получение файла со штрихкодами
      */
     generateBarcodesReportRaw(requestParameters, initOverrides) {
@@ -395,7 +395,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию PDF-файла со штрихкодами переданных товаров или товаров в указанной заявке на поставку.  Файл не получится сгенерировать, если в нем будет более 1 500 штрихкодов.  Узнать статус генерации и получить ссылку на готовый файл можно с помощью запроса GET v2/reports/info/{reportId}.  **Пошаговые инструкции**  * Получить файл со штрихкодами товаров в заявке * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Запускает генерацию PDF-файла со штрихкодами переданных товаров или товаров в указанной заявке на поставку.  Файл не получится сгенерировать, если в нем будет более 1 500 штрихкодов.  Узнать статус генерации и получить ссылку на готовый файл можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  **Пошаговые инструкции**  * Получить файл со штрихкодами товаров в заявке * Заказать отчёт или документ  {% include notitle limit %}
      * Получение файла со штрихкодами
      */
     generateBarcodesReport(generateBarcodesReportRequest, initOverrides) {
@@ -405,7 +405,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию отчета по схождению с закрывающими документами в зависимости от типа договора.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса GET v2/reports/info/{reportId}.  {% list tabs %}  - Договор на размещение    {% include notitle reports %}  - Договор на продвижение    {% include notitle reports %}  {% endlist %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Запускает генерацию отчета по схождению с закрывающими документами в зависимости от типа договора.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  {% list tabs %}  - Договор на размещение    {% include notitle reports %}  - Договор на продвижение    {% include notitle reports %}  {% endlist %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
      * Отчет по схождению с закрывающими документами
      */
     generateClosureDocumentsDetalizationReportRaw(requestParameters, initOverrides) {
@@ -437,7 +437,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию отчета по схождению с закрывающими документами в зависимости от типа договора.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса GET v2/reports/info/{reportId}.  {% list tabs %}  - Договор на размещение    {% include notitle reports %}  - Договор на продвижение    {% include notitle reports %}  {% endlist %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Запускает генерацию отчета по схождению с закрывающими документами в зависимости от типа договора.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  {% list tabs %}  - Договор на размещение    {% include notitle reports %}  - Договор на продвижение    {% include notitle reports %}  {% endlist %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
      * Отчет по схождению с закрывающими документами
      */
     generateClosureDocumentsDetalizationReport(generateClosureDocumentsDetalizationRequest, format, initOverrides) {
@@ -447,7 +447,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Возвращает ZIP-архив с закрывающими документами в формате PDF за указанный месяц.  {% cut \"Состав документов в зависимости от типа договора\" %}  * **Договор на размещение**    * [универсальный передаточный документ (УПД-1)](*acts-main-utd) (в России формируется за октябрь 2026 года и последующие месяцы, вместо акта об оказанных услугах и счета-фактуры)   * [акт об оказанных услугах](*acts-main-act) (в России формируется за месяцы до октября 2026 года)   * [счет-фактура](*acts-main-invoice) (в России формируется за месяцы до октября 2026 года)   * [сводный отчет по данным статистики](*acts-main-report)   * [отчет об исполнении поручения и о зачете взаимных требований](*acts-main-agent) (отчет агента)  * **Договор на продвижение** (в России не заключается после 30 сентября 2024 года)    * [акт об оказании услуг](*acts-discounts-act)   * [счет-фактура](*acts-discounts-invoice), если этого требует схема налогообложения  * **Договор на маркетинг**    * [универсальный передаточный документ (УПД-1)](*acts-main-utd) (в России формируется за август 2026 года и последующие месяцы, вместо акта об оказанных услугах и счета-фактуры)   * [акт об оказанных услугах](*acts-marketing-act) (в России формируется за месяцы до августа 2026 года)   * [счет-фактура](*acts-main-invoice) (в России формируется за месяцы до августа 2026 года)   * [счет-фактура на аванс](*acts-marketing-invoice)   * [детализация к акту](*acts-marketing-details)  {% endcut %}  Узнать статус генерации и получить ссылку на архив можно с помощью запроса GET v2/reports/info/{reportId}.  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Возвращает ZIP-архив с закрывающими документами в формате PDF за указанный месяц.  {% cut \"Состав документов в зависимости от типа договора\" %}  * **Договор на размещение**    * [универсальный передаточный документ (УПД-1)](*acts-main-utd) (в России формируется за октябрь 2026 года и последующие месяцы, вместо акта об оказанных услугах и счета-фактуры)   * [акт об оказанных услугах](*acts-main-act) (в России формируется за месяцы до октября 2026 года)   * [счет-фактура](*acts-main-invoice) (в России формируется за месяцы до октября 2026 года)   * [сводный отчет по данным статистики](*acts-main-report)   * [отчет об исполнении поручения и о зачете взаимных требований](*acts-main-agent) (отчет агента)  * **Договор на продвижение** (в России не заключается после 30 сентября 2024 года)    * [акт об оказании услуг](*acts-discounts-act)   * [счет-фактура](*acts-discounts-invoice), если этого требует схема налогообложения  * **Договор на маркетинг**    * [универсальный передаточный документ (УПД-1)](*acts-main-utd) (в России формируется за август 2026 года и последующие месяцы, вместо акта об оказанных услугах и счета-фактуры)   * [акт об оказанных услугах](*acts-marketing-act) (в России формируется за месяцы до августа 2026 года)   * [счет-фактура](*acts-main-invoice) (в России формируется за месяцы до августа 2026 года)   * [счет-фактура на аванс](*acts-marketing-invoice)   * [детализация к акту](*acts-marketing-details)  {% endcut %}  Узнать статус генерации и получить ссылку на архив можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
      * Закрывающие документы
      */
     generateClosureDocumentsReportRaw(requestParameters, initOverrides) {
@@ -476,7 +476,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Возвращает ZIP-архив с закрывающими документами в формате PDF за указанный месяц.  {% cut \"Состав документов в зависимости от типа договора\" %}  * **Договор на размещение**    * [универсальный передаточный документ (УПД-1)](*acts-main-utd) (в России формируется за октябрь 2026 года и последующие месяцы, вместо акта об оказанных услугах и счета-фактуры)   * [акт об оказанных услугах](*acts-main-act) (в России формируется за месяцы до октября 2026 года)   * [счет-фактура](*acts-main-invoice) (в России формируется за месяцы до октября 2026 года)   * [сводный отчет по данным статистики](*acts-main-report)   * [отчет об исполнении поручения и о зачете взаимных требований](*acts-main-agent) (отчет агента)  * **Договор на продвижение** (в России не заключается после 30 сентября 2024 года)    * [акт об оказании услуг](*acts-discounts-act)   * [счет-фактура](*acts-discounts-invoice), если этого требует схема налогообложения  * **Договор на маркетинг**    * [универсальный передаточный документ (УПД-1)](*acts-main-utd) (в России формируется за август 2026 года и последующие месяцы, вместо акта об оказанных услугах и счета-фактуры)   * [акт об оказанных услугах](*acts-marketing-act) (в России формируется за месяцы до августа 2026 года)   * [счет-фактура](*acts-main-invoice) (в России формируется за месяцы до августа 2026 года)   * [счет-фактура на аванс](*acts-marketing-invoice)   * [детализация к акту](*acts-marketing-details)  {% endcut %}  Узнать статус генерации и получить ссылку на архив можно с помощью запроса GET v2/reports/info/{reportId}.  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Возвращает ZIP-архив с закрывающими документами в формате PDF за указанный месяц.  {% cut \"Состав документов в зависимости от типа договора\" %}  * **Договор на размещение**    * [универсальный передаточный документ (УПД-1)](*acts-main-utd) (в России формируется за октябрь 2026 года и последующие месяцы, вместо акта об оказанных услугах и счета-фактуры)   * [акт об оказанных услугах](*acts-main-act) (в России формируется за месяцы до октября 2026 года)   * [счет-фактура](*acts-main-invoice) (в России формируется за месяцы до октября 2026 года)   * [сводный отчет по данным статистики](*acts-main-report)   * [отчет об исполнении поручения и о зачете взаимных требований](*acts-main-agent) (отчет агента)  * **Договор на продвижение** (в России не заключается после 30 сентября 2024 года)    * [акт об оказании услуг](*acts-discounts-act)   * [счет-фактура](*acts-discounts-invoice), если этого требует схема налогообложения  * **Договор на маркетинг**    * [универсальный передаточный документ (УПД-1)](*acts-main-utd) (в России формируется за август 2026 года и последующие месяцы, вместо акта об оказанных услугах и счета-фактуры)   * [акт об оказанных услугах](*acts-marketing-act) (в России формируется за месяцы до августа 2026 года)   * [счет-фактура](*acts-main-invoice) (в России формируется за месяцы до августа 2026 года)   * [счет-фактура на аванс](*acts-marketing-invoice)   * [детализация к акту](*acts-marketing-details)  {% endcut %}  Узнать статус генерации и получить ссылку на архив можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
      * Закрывающие документы
      */
     generateClosureDocumentsReport(generateClosureDocumentsRequest, initOverrides) {
@@ -486,7 +486,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию отчета по движению товаров. [Что это за отчет](https://yandex.ru/support/marketplace/analytics/reports-fby-fbs.html#flow)  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса GET v2/reports/info/{reportId}.  {% include notitle reports %}  {% include notitle tariff-period %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Запускает генерацию отчета по движению товаров. [Что это за отчет](https://yandex.ru/support/marketplace/analytics/reports-fby-fbs.html#flow)  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  {% include notitle reports %}  {% include notitle tariff-period %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
      * Отчет по движению товаров
      */
     generateGoodsMovementReportRaw(requestParameters, initOverrides) {
@@ -518,7 +518,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию отчета по движению товаров. [Что это за отчет](https://yandex.ru/support/marketplace/analytics/reports-fby-fbs.html#flow)  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса GET v2/reports/info/{reportId}.  {% include notitle reports %}  {% include notitle tariff-period %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Запускает генерацию отчета по движению товаров. [Что это за отчет](https://yandex.ru/support/marketplace/analytics/reports-fby-fbs.html#flow)  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  {% include notitle reports %}  {% include notitle tariff-period %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
      * Отчет по движению товаров
      */
     generateGoodsMovementReport(generateGoodsMovementReportRequest, format, initOverrides) {
@@ -528,7 +528,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию отчета по счету маркетинга.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса GET v2/reports/info/{reportId}.  {% include notitle reports %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Запускает генерацию отчета по счету маркетинга.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  {% include notitle reports %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
      * Отчет по счету маркетинга
      */
     generateMarketingDetalizationReportRaw(requestParameters, initOverrides) {
@@ -566,7 +566,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию отчета по счету маркетинга.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса GET v2/reports/info/{reportId}.  {% include notitle reports %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Запускает генерацию отчета по счету маркетинга.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  {% include notitle reports %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
      * Отчет по счету маркетинга
      */
     generateMarketingDetalizationReport(businessId, generateMarketingDetalizationRequest, format, sourceType, initOverrides) {
@@ -618,7 +618,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию отчета по остаткам на складах. [Что это за отчет](https://yandex.ru/support/marketplace/ru/storage/logistics#remains-history)  {% note warning \"Когда использовать этот метод\" %}  Метод актуален:  * для моделей FBY и LaaS; * для моделей FBS, DBS и Экспресс, если в кабинете есть группы складов.  Если в кабинете нет групп складов и вы работаете с моделями FBS, DBS или Экспресс, используйте метод POST v3/businesses/{businessId}/reports/stocks/generate. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  **Какая информация вернется:**  * Для моделей FBY и LaaS, если указать `campaignId`, — об остатках на складах Маркета. * Для остальных моделей, если указать `campaignId`, — об остатках на соответствующем складе магазина. * Для остальных моделей, если указать `businessId`, — об остатках на всех складах магазинов в кабинете, кроме FBY и LaaS. Используйте фильтр `campaignIds`, чтобы указать определенные магазины.  ⚠️ Не передавайте одновременно `campaignId` и `businessId`.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса GET v2/reports/info/{reportId}.  {% list tabs %}  - Склад Маркета    {% include notitle reports %}  - Склад магазина    {% include notitle reports %}  - Все склады магазинов в кабинете, кроме FBY и LaaS    {% include notitle reports %}  {% endlist %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Запускает генерацию отчета по остаткам на складах. [Что это за отчет](https://yandex.ru/support/marketplace/ru/storage/logistics#remains-history)  {% note warning \"Когда использовать этот метод\" %}  Метод актуален:  * для моделей FBY и LaaS; * для моделей FBS, DBS и Экспресс, если в кабинете есть группы складов.  Если в кабинете нет групп складов и вы работаете с моделями FBS, DBS или Экспресс, используйте метод POST v3/businesses/{businessId}/reports/stocks/generate. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  **Какая информация вернется:**  * Для моделей FBY и LaaS, если указать `campaignId`, — об остатках на складах Маркета. * Для остальных моделей, если указать `campaignId`, — об остатках на соответствующем складе магазина. * Для остальных моделей, если указать `businessId`, — об остатках на всех складах магазинов в кабинете, кроме FBY и LaaS. Используйте фильтр `campaignIds`, чтобы указать определенные магазины.  ⚠️ Не передавайте одновременно `campaignId` и `businessId`.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  {% list tabs %}  - Склад Маркета    {% include notitle reports %}  - Склад магазина    {% include notitle reports %}  - Все склады магазинов в кабинете, кроме FBY и LaaS    {% include notitle reports %}  {% endlist %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
      * Отчет по остаткам на складах
      */
     generateStocksOnWarehousesReportRaw(requestParameters, initOverrides) {
@@ -650,7 +650,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию отчета по остаткам на складах. [Что это за отчет](https://yandex.ru/support/marketplace/ru/storage/logistics#remains-history)  {% note warning \"Когда использовать этот метод\" %}  Метод актуален:  * для моделей FBY и LaaS; * для моделей FBS, DBS и Экспресс, если в кабинете есть группы складов.  Если в кабинете нет групп складов и вы работаете с моделями FBS, DBS или Экспресс, используйте метод POST v3/businesses/{businessId}/reports/stocks/generate. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  **Какая информация вернется:**  * Для моделей FBY и LaaS, если указать `campaignId`, — об остатках на складах Маркета. * Для остальных моделей, если указать `campaignId`, — об остатках на соответствующем складе магазина. * Для остальных моделей, если указать `businessId`, — об остатках на всех складах магазинов в кабинете, кроме FBY и LaaS. Используйте фильтр `campaignIds`, чтобы указать определенные магазины.  ⚠️ Не передавайте одновременно `campaignId` и `businessId`.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса GET v2/reports/info/{reportId}.  {% list tabs %}  - Склад Маркета    {% include notitle reports %}  - Склад магазина    {% include notitle reports %}  - Все склады магазинов в кабинете, кроме FBY и LaaS    {% include notitle reports %}  {% endlist %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Запускает генерацию отчета по остаткам на складах. [Что это за отчет](https://yandex.ru/support/marketplace/ru/storage/logistics#remains-history)  {% note warning \"Когда использовать этот метод\" %}  Метод актуален:  * для моделей FBY и LaaS; * для моделей FBS, DBS и Экспресс, если в кабинете есть группы складов.  Если в кабинете нет групп складов и вы работаете с моделями FBS, DBS или Экспресс, используйте метод POST v3/businesses/{businessId}/reports/stocks/generate. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  **Какая информация вернется:**  * Для моделей FBY и LaaS, если указать `campaignId`, — об остатках на складах Маркета. * Для остальных моделей, если указать `campaignId`, — об остатках на соответствующем складе магазина. * Для остальных моделей, если указать `businessId`, — об остатках на всех складах магазинов в кабинете, кроме FBY и LaaS. Используйте фильтр `campaignIds`, чтобы указать определенные магазины.  ⚠️ Не передавайте одновременно `campaignId` и `businessId`.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  {% list tabs %}  - Склад Маркета    {% include notitle reports %}  - Склад магазина    {% include notitle reports %}  - Все склады магазинов в кабинете, кроме FBY и LaaS    {% include notitle reports %}  {% endlist %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
      * Отчет по остаткам на складах
      */
     generateStocksOnWarehousesReport(generateStocksOnWarehousesReportRequest, format, initOverrides) {
@@ -660,7 +660,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию отчета по стоимости услуг за заданный период. [Что это за отчет](https://yandex.ru/support/marketplace/ru/accounting/transactions#reports)  Тип отчета зависит от того, какие поля заполнены в запросе:  |**Тип отчета**               |**Какие поля нужны**             | |-----------------------------|---------------------------------| |По дате начисления услуги    |`dateFrom` и `dateTo`            | |По дате формирования акта    |`year` и `month`                 |  Заказать отчеты обоих типов одним запросом нельзя.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса GET v2/reports/info/{reportId}.  {% include notitle reports %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Запускает генерацию отчета по стоимости услуг за заданный период. [Что это за отчет](https://yandex.ru/support/marketplace/ru/accounting/transactions#reports)  Тип отчета зависит от того, какие поля заполнены в запросе:  |**Тип отчета**               |**Какие поля нужны**             | |-----------------------------|---------------------------------| |По дате начисления услуги    |`dateFrom` и `dateTo`            | |По дате формирования акта    |`year` и `month`                 |  Заказать отчеты обоих типов одним запросом нельзя.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  {% include notitle reports %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
      * Отчет по стоимости услуг
      */
     generateUnitedMarketplaceServicesReportRaw(requestParameters, initOverrides) {
@@ -695,7 +695,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию отчета по стоимости услуг за заданный период. [Что это за отчет](https://yandex.ru/support/marketplace/ru/accounting/transactions#reports)  Тип отчета зависит от того, какие поля заполнены в запросе:  |**Тип отчета**               |**Какие поля нужны**             | |-----------------------------|---------------------------------| |По дате начисления услуги    |`dateFrom` и `dateTo`            | |По дате формирования акта    |`year` и `month`                 |  Заказать отчеты обоих типов одним запросом нельзя.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса GET v2/reports/info/{reportId}.  {% include notitle reports %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Запускает генерацию отчета по стоимости услуг за заданный период. [Что это за отчет](https://yandex.ru/support/marketplace/ru/accounting/transactions#reports)  Тип отчета зависит от того, какие поля заполнены в запросе:  |**Тип отчета**               |**Какие поля нужны**             | |-----------------------------|---------------------------------| |По дате начисления услуги    |`dateFrom` и `dateTo`            | |По дате формирования акта    |`year` и `month`                 |  Заказать отчеты обоих типов одним запросом нельзя.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  {% include notitle reports %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
      * Отчет по стоимости услуг
      */
     generateUnitedMarketplaceServicesReport(generateUnitedMarketplaceServicesReportRequest, format, language, initOverrides) {
@@ -705,7 +705,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию сводного отчета по невыкупам и возвратам за заданный период. [Что это за отчет](https://yandex.ru/support/marketplace/ru/orders/returns/logistic#rejected-orders)  Отчет содержит информацию о невыкупах и возвратах за указанный период, а также о тех, которые готовы к выдаче.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса GET v2/reports/info/{reportId}.  {% include notitle reports %}  {% include notitle tariff-period %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Запускает генерацию сводного отчета по невыкупам и возвратам за заданный период. [Что это за отчет](https://yandex.ru/support/marketplace/ru/orders/returns/logistic#rejected-orders)  Отчет содержит информацию о невыкупах и возвратах за указанный период, а также о тех, которые готовы к выдаче.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  {% include notitle reports %}  {% include notitle tariff-period %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
      * Отчет по невыкупам и возвратам
      */
     generateUnitedReturnsReportRaw(requestParameters, initOverrides) {
@@ -737,7 +737,7 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию сводного отчета по невыкупам и возвратам за заданный период. [Что это за отчет](https://yandex.ru/support/marketplace/ru/orders/returns/logistic#rejected-orders)  Отчет содержит информацию о невыкупах и возвратах за указанный период, а также о тех, которые готовы к выдаче.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса GET v2/reports/info/{reportId}.  {% include notitle reports %}  {% include notitle tariff-period %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  Запускает генерацию сводного отчета по невыкупам и возвратам за заданный период. [Что это за отчет](https://yandex.ru/support/marketplace/ru/orders/returns/logistic#rejected-orders)  Отчет содержит информацию о невыкупах и возвратах за указанный период, а также о тех, которые готовы к выдаче.  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  {% include notitle reports %}  {% include notitle tariff-period %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
      * Отчет по невыкупам и возвратам
      */
     generateUnitedReturnsReport(generateUnitedReturnsRequest, format, initOverrides) {
@@ -825,6 +825,51 @@ class LaasApi extends runtime.BaseAPI {
     getBusinessOrders(businessId, getBusinessOrdersRequest, pageToken, limit, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
             const response = yield this.getBusinessOrdersRaw({ businessId: businessId, getBusinessOrdersRequest: getBusinessOrdersRequest, pageToken: pageToken, limit: limit }, initOverrides);
+            return yield response.value();
+        });
+    }
+    /**
+     * {% include notitle access %}  Возвращает статус генерации каждого запрошенного отчета или документа и ссылку для скачивания, если она доступна.  Для каждого уникального идентификатора вы получите либо результат генерации, либо ошибку. Порядок элементов в ответе может отличаться от порядка запроса.  Сначала запустите генерацию отчета или документа.  {% include notitle examples %}  Как заказать отчет или документ  {% include notitle limit %}
+     * Получение информации об отчетах и документах кабинета
+     */
+    getBusinessReportInfoRaw(requestParameters, initOverrides) {
+        return __awaiter(this, void 0, void 0, function* () {
+            if (requestParameters['businessId'] == null) {
+                throw new runtime.RequiredError('businessId', 'Required parameter "businessId" was null or undefined when calling getBusinessReportInfo().');
+            }
+            if (requestParameters['getBusinessReportInfoRequest'] == null) {
+                throw new runtime.RequiredError('getBusinessReportInfoRequest', 'Required parameter "getBusinessReportInfoRequest" was null or undefined when calling getBusinessReportInfo().');
+            }
+            const queryParameters = {};
+            if (requestParameters['sourceType'] != null) {
+                queryParameters['sourceType'] = requestParameters['sourceType'];
+            }
+            const headerParameters = {};
+            headerParameters['Content-Type'] = 'application/json';
+            if (this.configuration && this.configuration.apiKey) {
+                headerParameters["Api-Key"] = yield this.configuration.apiKey("Api-Key"); // ApiKey authentication
+            }
+            if (this.configuration && this.configuration.accessToken) {
+                // oauth required
+                headerParameters["Authorization"] = yield this.configuration.accessToken("OAuth", ["market:partner-api"]);
+            }
+            const response = yield this.request({
+                path: `/v3/businesses/{businessId}/reports/info`.replace(`{${"businessId"}}`, encodeURIComponent(String(requestParameters['businessId']))),
+                method: 'POST',
+                headers: headerParameters,
+                query: queryParameters,
+                body: (0, index_1.GetBusinessReportInfoRequestToJSON)(requestParameters['getBusinessReportInfoRequest']),
+            }, initOverrides);
+            return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.GetBusinessReportInfoResponseFromJSON)(jsonValue));
+        });
+    }
+    /**
+     * {% include notitle access %}  Возвращает статус генерации каждого запрошенного отчета или документа и ссылку для скачивания, если она доступна.  Для каждого уникального идентификатора вы получите либо результат генерации, либо ошибку. Порядок элементов в ответе может отличаться от порядка запроса.  Сначала запустите генерацию отчета или документа.  {% include notitle examples %}  Как заказать отчет или документ  {% include notitle limit %}
+     * Получение информации об отчетах и документах кабинета
+     */
+    getBusinessReportInfo(businessId, getBusinessReportInfoRequest, sourceType, initOverrides) {
+        return __awaiter(this, void 0, void 0, function* () {
+            const response = yield this.getBusinessReportInfoRaw({ businessId: businessId, getBusinessReportInfoRequest: getBusinessReportInfoRequest, sourceType: sourceType }, initOverrides);
             return yield response.value();
         });
     }
@@ -1849,8 +1894,9 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Возвращает статус генерации заданного отчета или документа и, если он готов, ссылку для скачивания.  Чтобы воспользоваться этим запросом, вначале нужно запустить генерацию отчета или документа.  **Пошаговые инструкции**  * Проверить готовность отчёта или документа  {% include notitle limit %}
+     * {% include notitle access %}  Возвращает статус генерации заданного отчета или документа и ссылку для скачивания, если она доступна.  Вместо этого метода используйте POST v3/businesses/{businessId}/reports/info.  Чтобы воспользоваться этим запросом, вначале нужно запустить генерацию отчета или документа.  **Пошаговые инструкции**  * Проверить готовность отчёта или документа  {% include notitle limit %}
      * Получение заданного отчета или документа
+     * @deprecated
      */
     getReportInfoRaw(requestParameters, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -1879,8 +1925,9 @@ class LaasApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Возвращает статус генерации заданного отчета или документа и, если он готов, ссылку для скачивания.  Чтобы воспользоваться этим запросом, вначале нужно запустить генерацию отчета или документа.  **Пошаговые инструкции**  * Проверить готовность отчёта или документа  {% include notitle limit %}
+     * {% include notitle access %}  Возвращает статус генерации заданного отчета или документа и ссылку для скачивания, если она доступна.  Вместо этого метода используйте POST v3/businesses/{businessId}/reports/info.  Чтобы воспользоваться этим запросом, вначале нужно запустить генерацию отчета или документа.  **Пошаговые инструкции**  * Проверить готовность отчёта или документа  {% include notitle limit %}
      * Получение заданного отчета или документа
+     * @deprecated
      */
     getReportInfo(reportId, sourceType, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
