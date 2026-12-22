@@ -24,8 +24,6 @@ const GpsDTO_1 = require("./GpsDTO");
 function instanceOfWarehouseAddressDTO(value) {
     if (!('city' in value) || value['city'] === undefined)
         return false;
-    if (!('gps' in value) || value['gps'] === undefined)
-        return false;
     return true;
 }
 function WarehouseAddressDTOFromJSON(json) {
@@ -41,7 +39,7 @@ function WarehouseAddressDTOFromJSONTyped(json, ignoreDiscriminator) {
         'number': json['number'] == null ? undefined : json['number'],
         'building': json['building'] == null ? undefined : json['building'],
         'block': json['block'] == null ? undefined : json['block'],
-        'gps': (0, GpsDTO_1.GpsDTOFromJSON)(json['gps']),
+        'gps': json['gps'] == null ? undefined : (0, GpsDTO_1.GpsDTOFromJSON)(json['gps']),
     };
 }
 function WarehouseAddressDTOToJSON(value) {

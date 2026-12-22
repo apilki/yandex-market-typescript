@@ -18,8 +18,6 @@ import { GpsDTOFromJSON, GpsDTOToJSON, } from './GpsDTO';
 export function instanceOfWarehouseAddressDTO(value) {
     if (!('city' in value) || value['city'] === undefined)
         return false;
-    if (!('gps' in value) || value['gps'] === undefined)
-        return false;
     return true;
 }
 export function WarehouseAddressDTOFromJSON(json) {
@@ -35,7 +33,7 @@ export function WarehouseAddressDTOFromJSONTyped(json, ignoreDiscriminator) {
         'number': json['number'] == null ? undefined : json['number'],
         'building': json['building'] == null ? undefined : json['building'],
         'block': json['block'] == null ? undefined : json['block'],
-        'gps': GpsDTOFromJSON(json['gps']),
+        'gps': json['gps'] == null ? undefined : GpsDTOFromJSON(json['gps']),
     };
 }
 export function WarehouseAddressDTOToJSON(value) {

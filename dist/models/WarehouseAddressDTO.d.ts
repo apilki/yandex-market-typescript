@@ -51,7 +51,7 @@ export interface WarehouseAddressDTO {
      * @type {GpsDTO}
      * @memberof WarehouseAddressDTO
      */
-    gps: GpsDTO;
+    gps?: GpsDTO;
 }
 /**
  * Check if a given object implements the WarehouseAddressDTO interface.
