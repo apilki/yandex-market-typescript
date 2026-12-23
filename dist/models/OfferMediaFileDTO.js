@@ -33,6 +33,7 @@ function OfferMediaFileDTOFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'url': json['url'] == null ? undefined : json['url'],
+        'marketUrl': json['marketUrl'] == null ? undefined : json['marketUrl'],
         'title': json['title'] == null ? undefined : json['title'],
         'uploadState': json['uploadState'] == null ? undefined : (0, MediaFileUploadStateType_1.MediaFileUploadStateTypeFromJSON)(json['uploadState']),
     };
@@ -43,6 +44,7 @@ function OfferMediaFileDTOToJSON(value) {
     }
     return {
         'url': value['url'],
+        'marketUrl': value['marketUrl'],
         'title': value['title'],
         'uploadState': (0, MediaFileUploadStateType_1.MediaFileUploadStateTypeToJSON)(value['uploadState']),
     };

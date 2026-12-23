@@ -24,6 +24,12 @@ export interface OfferMediaFileDTO {
      */
     url?: string;
     /**
+     *
+     * @type {string}
+     * @memberof OfferMediaFileDTO
+     */
+    marketUrl?: string;
+    /**
      * Название медиафайла.
      *
      * @type {string}

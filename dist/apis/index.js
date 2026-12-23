@@ -57,4 +57,5 @@ __exportStar(require("./ShipmentsApi"), exports);
 __exportStar(require("./StocksApi"), exports);
 __exportStar(require("./SupplyRequestsApi"), exports);
 __exportStar(require("./TariffsApi"), exports);
+__exportStar(require("./TraiApi"), exports);
 __exportStar(require("./WarehousesApi"), exports);

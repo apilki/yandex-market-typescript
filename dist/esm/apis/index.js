@@ -41,4 +41,5 @@ export * from './ShipmentsApi';
 export * from './StocksApi';
 export * from './SupplyRequestsApi';
 export * from './TariffsApi';
+export * from './TraiApi';
 export * from './WarehousesApi';
