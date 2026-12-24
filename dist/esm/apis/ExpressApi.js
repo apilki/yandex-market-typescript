@@ -1304,8 +1304,9 @@ export class ExpressApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию отчета по географии продаж. [Что это за отчет](https://yandex.ru/support/marketplace/ru/analytics/sales-geography)  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  {% include notitle reports %}  {% include notitle tariff-period %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  {% note warning \"Метод устарел\" %}  Отчет по географии продаж больше не содержит данных. Удалите вызов этого метода из интеграции. С 11 января 2027 года доля запросов, которые возвращают ошибку 403, будет увеличиваться. С 8 февраля 2027 года метод перестанет принимать запросы на генерацию отчета.  {% endnote %}  Запускает генерацию отчета по географии продаж.  Узнать статус ранее запрошенного отчета и получить ссылку на готовый файл можно в течение срока его хранения. Для этого используйте POST v3/businesses/{businessId}/reports/info.  {% include notitle reports %}  {% include notitle tariff-period %}  {% include notitle limit %}
      * Отчет по географии продаж
+     * @deprecated
      */
     generateSalesGeographyReportRaw(requestParameters, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -1336,8 +1337,9 @@ export class ExpressApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Запускает генерацию отчета по географии продаж. [Что это за отчет](https://yandex.ru/support/marketplace/ru/analytics/sales-geography)  Узнать статус генерации и получить ссылку на готовый отчет можно с помощью запроса POST v3/businesses/{businessId}/reports/info.  {% include notitle reports %}  {% include notitle tariff-period %}  **Пошаговые инструкции**  * Заказать отчёт или документ  {% include notitle limit %}
+     * {% include notitle access %}  {% note warning \"Метод устарел\" %}  Отчет по географии продаж больше не содержит данных. Удалите вызов этого метода из интеграции. С 11 января 2027 года доля запросов, которые возвращают ошибку 403, будет увеличиваться. С 8 февраля 2027 года метод перестанет принимать запросы на генерацию отчета.  {% endnote %}  Запускает генерацию отчета по географии продаж.  Узнать статус ранее запрошенного отчета и получить ссылку на готовый файл можно в течение срока его хранения. Для этого используйте POST v3/businesses/{businessId}/reports/info.  {% include notitle reports %}  {% include notitle tariff-period %}  {% include notitle limit %}
      * Отчет по географии продаж
+     * @deprecated
      */
     generateSalesGeographyReport(generateSalesGeographyRequest, format, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
