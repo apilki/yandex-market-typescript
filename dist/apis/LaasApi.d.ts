@@ -233,8 +233,6 @@ export interface LaasApiGetReturnsRequest {
     type?: ReturnType;
     fromDate?: Date;
     toDate?: Date;
-    fromDate2?: Date;
-    toDate2?: Date;
 }
 export interface LaasApiGetStocksRequest {
     campaignId: number;
@@ -804,7 +802,7 @@ export declare class LaasApi extends runtime.BaseAPI {
      * {% include notitle access %}  Получает список невыкупов и возвратов.  Чтобы получить информацию по одному невыкупу или возврату, выполните запрос GET v2/campaigns/{campaignId}/orders/{orderId}/returns/{returnId}.  {% note tip \"Подключите API-уведомления\" %}  Маркет отправит вам запрос POST notification, когда появится новый невыкуп или возврат.  {#T}  {% endnote %}  **Пошаговые инструкции**  * Невыкупы и возвраты  {% include notitle limit %}
      * Список невыкупов и возвратов
      */
-    getReturns(campaignId: number, pageToken?: string, limit?: number, orderIds?: Set<number>, statuses?: Set<RefundStatusType>, shipmentStatuses?: Set<ReturnShipmentStatusType>, type?: ReturnType, fromDate?: Date, toDate?: Date, fromDate2?: Date, toDate2?: Date, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetReturnsResponse>;
+    getReturns(campaignId: number, pageToken?: string, limit?: number, orderIds?: Set<number>, statuses?: Set<RefundStatusType>, shipmentStatuses?: Set<ReturnShipmentStatusType>, type?: ReturnType, fromDate?: Date, toDate?: Date, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetReturnsResponse>;
     /**
      * {% include notitle access %}  Возвращает данные об остатках товаров (для всех моделей) и об [оборачиваемости](*turnover) товаров (для модели FBY).  {% note warning \"Когда использовать этот метод\" %}  Метод актуален:  * для моделей FBY и LaaS; * для моделей FBS, DBS и Экспресс, если в кабинете есть группы складов.  Если в кабинете нет групп складов и вы работаете с моделями FBS, DBS или Экспресс, используйте метод POST v3/businesses/{businessId}/offers/stocks. [Что такое группы складов и зачем они нужны](https://yandex.ru/support/marketplace/assortment/operations/stocks.html#unified-stocks).  {% endnote %}  {% note info \"По умолчанию данные по оборачивамости не возращаются\" %}  Чтобы они были в ответе, передавайте `true` в поле `withTurnover`.  {% endnote %}  **Для моделей FBY и LaaS:** информация об остатках может возвращаться с нескольких складов Маркета, у которых будут разные `warehouseId`. Получить список складов Маркета можно с помощью метода GET v2/warehouses.  **Для модели FBS:** в ответе может вернуться не только партнерский склад, но и склад возвратов Маркета. Это возможно, если возврат поступил в указанную продавцом точку возвратов и долго не был забран.  {% include notitle limit %}  [//]: <> (turnover: Среднее количество дней, за которое товар продается. Подробно об оборачиваемости рассказано в Справке Маркета для продавцов https://yandex.ru/support/marketplace/analytics/turnover.html.)
      * Информация об остатках и оборачиваемости

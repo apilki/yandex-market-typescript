@@ -27,7 +27,7 @@ export interface CalculateTariffsOfferDTO {
      */
     categoryId: number;
     /**
-     * Цена товара в рублях.
+     * Цена товара в валюте расчета.
      * @type {number}
      * @memberof CalculateTariffsOfferDTO
      */

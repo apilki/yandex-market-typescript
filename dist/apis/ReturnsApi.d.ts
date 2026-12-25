@@ -50,8 +50,6 @@ export interface ReturnsApiGetReturnsRequest {
     type?: ReturnType;
     fromDate?: Date;
     toDate?: Date;
-    fromDate2?: Date;
-    toDate2?: Date;
 }
 export interface ReturnsApiSetReturnDecisionOperationRequest {
     campaignId: number;
@@ -138,7 +136,7 @@ export declare class ReturnsApi extends runtime.BaseAPI {
      * {% include notitle access %}  Получает список невыкупов и возвратов.  Чтобы получить информацию по одному невыкупу или возврату, выполните запрос GET v2/campaigns/{campaignId}/orders/{orderId}/returns/{returnId}.  {% note tip \"Подключите API-уведомления\" %}  Маркет отправит вам запрос POST notification, когда появится новый невыкуп или возврат.  {#T}  {% endnote %}  **Пошаговые инструкции**  * Невыкупы и возвраты  {% include notitle limit %}
      * Список невыкупов и возвратов
      */
-    getReturns(campaignId: number, pageToken?: string, limit?: number, orderIds?: Set<number>, statuses?: Set<RefundStatusType>, shipmentStatuses?: Set<ReturnShipmentStatusType>, type?: ReturnType, fromDate?: Date, toDate?: Date, fromDate2?: Date, toDate2?: Date, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetReturnsResponse>;
+    getReturns(campaignId: number, pageToken?: string, limit?: number, orderIds?: Set<number>, statuses?: Set<RefundStatusType>, shipmentStatuses?: Set<ReturnShipmentStatusType>, type?: ReturnType, fromDate?: Date, toDate?: Date, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetReturnsResponse>;
     /**
      * {% include notitle access %}  Выбирает решение по возврату от покупателя. После этого для подтверждения решения нужно выполнить запрос POST v2/campaigns/{campaignId}/orders/{orderId}/returns/{returnId}/decision/submit.  {% include notitle limit %}
      * Принятие или изменение решения по возврату

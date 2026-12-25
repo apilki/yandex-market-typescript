@@ -324,12 +324,6 @@ class ReturnsApi extends runtime.BaseAPI {
             if (requestParameters['toDate'] != null) {
                 queryParameters['toDate'] = requestParameters['toDate'].toISOString().substring(0, 10);
             }
-            if (requestParameters['fromDate2'] != null) {
-                queryParameters['from_date'] = requestParameters['fromDate2'].toISOString().substring(0, 10);
-            }
-            if (requestParameters['toDate2'] != null) {
-                queryParameters['to_date'] = requestParameters['toDate2'].toISOString().substring(0, 10);
-            }
             const headerParameters = {};
             if (this.configuration && this.configuration.apiKey) {
                 headerParameters["Api-Key"] = yield this.configuration.apiKey("Api-Key"); // ApiKey authentication
@@ -351,9 +345,9 @@ class ReturnsApi extends runtime.BaseAPI {
      * {% include notitle access %}  Получает список невыкупов и возвратов.  Чтобы получить информацию по одному невыкупу или возврату, выполните запрос GET v2/campaigns/{campaignId}/orders/{orderId}/returns/{returnId}.  {% note tip \"Подключите API-уведомления\" %}  Маркет отправит вам запрос POST notification, когда появится новый невыкуп или возврат.  {#T}  {% endnote %}  **Пошаговые инструкции**  * Невыкупы и возвраты  {% include notitle limit %}
      * Список невыкупов и возвратов
      */
-    getReturns(campaignId, pageToken, limit, orderIds, statuses, shipmentStatuses, type, fromDate, toDate, fromDate2, toDate2, initOverrides) {
+    getReturns(campaignId, pageToken, limit, orderIds, statuses, shipmentStatuses, type, fromDate, toDate, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
-            const response = yield this.getReturnsRaw({ campaignId: campaignId, pageToken: pageToken, limit: limit, orderIds: orderIds, statuses: statuses, shipmentStatuses: shipmentStatuses, type: type, fromDate: fromDate, toDate: toDate, fromDate2: fromDate2, toDate2: toDate2 }, initOverrides);
+            const response = yield this.getReturnsRaw({ campaignId: campaignId, pageToken: pageToken, limit: limit, orderIds: orderIds, statuses: statuses, shipmentStatuses: shipmentStatuses, type: type, fromDate: fromDate, toDate: toDate }, initOverrides);
             return yield response.value();
         });
     }

@@ -25,7 +25,7 @@ export interface CalculatedTariffDTO {
      */
     type: CalculatedTariffType;
     /**
-     * Стоимость услуги в рублях.
+     * Стоимость услуги. Валюта указана в `currency`.
      * @type {number}
      * @memberof CalculatedTariffDTO
      */

@@ -50,12 +50,12 @@ export declare class OrderDeliveryApi extends runtime.BaseAPI {
      */
     getOrderBuyerInfo(campaignId: number, orderId: number, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetOrderBuyerInfoResponse>;
     /**
-     * {% include notitle access %}  Метод изменяет дату доставки заказа в статусе `PROCESSING` или `DELIVERY`. Для заказов с другими статусами дату доставки изменить нельзя.  {% include notitle limit %}
+     * {% include notitle access %}  Метод изменяет дату доставки заказа в статусе `PROCESSING` или `DELIVERY`. Для заказов с другими статусами дату доставки изменить нельзя.  Дату доставки одного заказа можно изменить до трех раз. Если при оформлении заказа дата доставки была приблизительной, ее можно изменить до четырех раз, включая уточнение даты. Учитываются только примененные изменения.  За один раз можно перенести доставку на срок до 14 календарных дней, а для заказов с доставкой из-за рубежа — до 60 календарных дней.  Отсчитывайте дни от текущей даты доставки заказа. Если в заказе указан интервал доставки, используйте его последнюю дату.  Например, если доставка запланирована на 28–31 декабря и действует лимит 14 дней, самая поздняя дата доставки — 14 января.  {% include notitle limit %}
      * Изменение даты доставки заказа
      */
     setOrderDeliveryDateRaw(requestParameters: OrderDeliveryApiSetOrderDeliveryDateOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmptyApiResponse>>;
     /**
-     * {% include notitle access %}  Метод изменяет дату доставки заказа в статусе `PROCESSING` или `DELIVERY`. Для заказов с другими статусами дату доставки изменить нельзя.  {% include notitle limit %}
+     * {% include notitle access %}  Метод изменяет дату доставки заказа в статусе `PROCESSING` или `DELIVERY`. Для заказов с другими статусами дату доставки изменить нельзя.  Дату доставки одного заказа можно изменить до трех раз. Если при оформлении заказа дата доставки была приблизительной, ее можно изменить до четырех раз, включая уточнение даты. Учитываются только примененные изменения.  За один раз можно перенести доставку на срок до 14 календарных дней, а для заказов с доставкой из-за рубежа — до 60 календарных дней.  Отсчитывайте дни от текущей даты доставки заказа. Если в заказе указан интервал доставки, используйте его последнюю дату.  Например, если доставка запланирована на 28–31 декабря и действует лимит 14 дней, самая поздняя дата доставки — 14 января.  {% include notitle limit %}
      * Изменение даты доставки заказа
      */
     setOrderDeliveryDate(campaignId: number, orderId: number, setOrderDeliveryDateRequest: SetOrderDeliveryDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EmptyApiResponse>;

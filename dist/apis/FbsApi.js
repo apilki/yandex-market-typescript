@@ -114,7 +114,7 @@ class FbsApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Рассчитывает стоимость услуг Маркета для товаров с заданными параметрами. Порядок товаров в запросе и ответе сохраняется, чтобы определить, для какого товара рассчитана стоимость услуги.  Обратите внимание: калькулятор осуществляет примерные расчеты. Финальная стоимость для каждого заказа зависит от предоставленных услуг.  Если у вас оформлена подписка, сниженный тариф применится в расчетах. Подробнее о подписке для продавцов читайте [в Справке Маркета для продавцов](https://yandex.ru/support/marketplace/ru/marketing/subscription).  В запросе можно указать либо параметр `campaignId`, либо `sellingProgram`. Совместное использование параметров приведет к ошибке.  {% include notitle limit %}
+     * {% include notitle access %}  Рассчитывает примерную стоимость услуг Маркета для каждого товара. В ответе товары идут в том же порядке, что и в запросе.  Итоговая стоимость зависит от того, какие услуги Маркет оказал по заказу.  **Как выбрать параметры расчета**  Для своего магазина укажите идентификатор кампании в `campaignId`. Параметры `sellingProgram` и `currency` не передавайте. Как узнать идентификатор кампании.  Используйте `campaignId`, если продаете товары из-за рубежа в Россию или хотите учесть сниженный тариф по подписке. [Как работает подписка для продавцов](https://yandex.ru/support/marketplace/ru/marketing/subscription).  Для расчета без привязки к магазину укажите модель работы в `sellingProgram` вместо `campaignId`. Для Market Yandex Go дополнительно передайте `UZS` в параметре `currency`.  **Как указать график выплат**  Стоимость перевода платежа покупателя (`PAYMENT_TRANSFER`) зависит от частоты выплат и отсрочки. Чтобы рассчитать стоимость для заданного графика, выберите его из таблицы и передайте значения в `parameters`. При расчете по `campaignId` пропустите `frequency` и `paymentDelayWeeks`, чтобы использовать график выплат по договору магазина.  | Продажи | Частота выплат (`frequency`) | Отсрочка в неделях (`paymentDelayWeeks`) | | --- | --- | --- | | В России | `DAILY` | `0` или пропустите параметр | | В России | `WEEKLY` | `1`, `2` или `4` | | Из-за рубежа в Россию по модели `FBS` или `FBY` | `WEEKLY` | `1`, `2` или `4` | | В Узбекистане на Market Yandex Go | `DAILY`, `WEEKLY`, `BIWEEKLY` или `MONTHLY` | `0` или пропустите параметр |  Например, для еженедельных выплат с отсрочкой в 4 недели укажите `WEEKLY` в параметре `frequency` и `4` в `paymentDelayWeeks`.  Если запрос выполнен успешно (`200 OK`), но в списке `tariffs` нет `PAYMENT_TRANSFER`, проверьте, подходит ли график выплат для вашего магазина.  {% include notitle limit %}
      * Калькулятор стоимости услуг
      */
     calculateTariffsRaw(requestParameters, initOverrides) {
@@ -143,7 +143,7 @@ class FbsApi extends runtime.BaseAPI {
         });
     }
     /**
-     * {% include notitle access %}  Рассчитывает стоимость услуг Маркета для товаров с заданными параметрами. Порядок товаров в запросе и ответе сохраняется, чтобы определить, для какого товара рассчитана стоимость услуги.  Обратите внимание: калькулятор осуществляет примерные расчеты. Финальная стоимость для каждого заказа зависит от предоставленных услуг.  Если у вас оформлена подписка, сниженный тариф применится в расчетах. Подробнее о подписке для продавцов читайте [в Справке Маркета для продавцов](https://yandex.ru/support/marketplace/ru/marketing/subscription).  В запросе можно указать либо параметр `campaignId`, либо `sellingProgram`. Совместное использование параметров приведет к ошибке.  {% include notitle limit %}
+     * {% include notitle access %}  Рассчитывает примерную стоимость услуг Маркета для каждого товара. В ответе товары идут в том же порядке, что и в запросе.  Итоговая стоимость зависит от того, какие услуги Маркет оказал по заказу.  **Как выбрать параметры расчета**  Для своего магазина укажите идентификатор кампании в `campaignId`. Параметры `sellingProgram` и `currency` не передавайте. Как узнать идентификатор кампании.  Используйте `campaignId`, если продаете товары из-за рубежа в Россию или хотите учесть сниженный тариф по подписке. [Как работает подписка для продавцов](https://yandex.ru/support/marketplace/ru/marketing/subscription).  Для расчета без привязки к магазину укажите модель работы в `sellingProgram` вместо `campaignId`. Для Market Yandex Go дополнительно передайте `UZS` в параметре `currency`.  **Как указать график выплат**  Стоимость перевода платежа покупателя (`PAYMENT_TRANSFER`) зависит от частоты выплат и отсрочки. Чтобы рассчитать стоимость для заданного графика, выберите его из таблицы и передайте значения в `parameters`. При расчете по `campaignId` пропустите `frequency` и `paymentDelayWeeks`, чтобы использовать график выплат по договору магазина.  | Продажи | Частота выплат (`frequency`) | Отсрочка в неделях (`paymentDelayWeeks`) | | --- | --- | --- | | В России | `DAILY` | `0` или пропустите параметр | | В России | `WEEKLY` | `1`, `2` или `4` | | Из-за рубежа в Россию по модели `FBS` или `FBY` | `WEEKLY` | `1`, `2` или `4` | | В Узбекистане на Market Yandex Go | `DAILY`, `WEEKLY`, `BIWEEKLY` или `MONTHLY` | `0` или пропустите параметр |  Например, для еженедельных выплат с отсрочкой в 4 недели укажите `WEEKLY` в параметре `frequency` и `4` в `paymentDelayWeeks`.  Если запрос выполнен успешно (`200 OK`), но в списке `tariffs` нет `PAYMENT_TRANSFER`, проверьте, подходит ли график выплат для вашего магазина.  {% include notitle limit %}
      * Калькулятор стоимости услуг
      */
     calculateTariffs(calculateTariffsRequest, initOverrides) {
@@ -4558,12 +4558,6 @@ class FbsApi extends runtime.BaseAPI {
             if (requestParameters['toDate'] != null) {
                 queryParameters['toDate'] = requestParameters['toDate'].toISOString().substring(0, 10);
             }
-            if (requestParameters['fromDate2'] != null) {
-                queryParameters['from_date'] = requestParameters['fromDate2'].toISOString().substring(0, 10);
-            }
-            if (requestParameters['toDate2'] != null) {
-                queryParameters['to_date'] = requestParameters['toDate2'].toISOString().substring(0, 10);
-            }
             const headerParameters = {};
             if (this.configuration && this.configuration.apiKey) {
                 headerParameters["Api-Key"] = yield this.configuration.apiKey("Api-Key"); // ApiKey authentication
@@ -4585,9 +4579,9 @@ class FbsApi extends runtime.BaseAPI {
      * {% include notitle access %}  Получает список невыкупов и возвратов.  Чтобы получить информацию по одному невыкупу или возврату, выполните запрос GET v2/campaigns/{campaignId}/orders/{orderId}/returns/{returnId}.  {% note tip \"Подключите API-уведомления\" %}  Маркет отправит вам запрос POST notification, когда появится новый невыкуп или возврат.  {#T}  {% endnote %}  **Пошаговые инструкции**  * Невыкупы и возвраты  {% include notitle limit %}
      * Список невыкупов и возвратов
      */
-    getReturns(campaignId, pageToken, limit, orderIds, statuses, shipmentStatuses, type, fromDate, toDate, fromDate2, toDate2, initOverrides) {
+    getReturns(campaignId, pageToken, limit, orderIds, statuses, shipmentStatuses, type, fromDate, toDate, initOverrides) {
         return __awaiter(this, void 0, void 0, function* () {
-            const response = yield this.getReturnsRaw({ campaignId: campaignId, pageToken: pageToken, limit: limit, orderIds: orderIds, statuses: statuses, shipmentStatuses: shipmentStatuses, type: type, fromDate: fromDate, toDate: toDate, fromDate2: fromDate2, toDate2: toDate2 }, initOverrides);
+            const response = yield this.getReturnsRaw({ campaignId: campaignId, pageToken: pageToken, limit: limit, orderIds: orderIds, statuses: statuses, shipmentStatuses: shipmentStatuses, type: type, fromDate: fromDate, toDate: toDate }, initOverrides);
             return yield response.value();
         });
     }
