@@ -9,7 +9,6 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { BasePriceDTO } from './BasePriceDTO';
 import type { PriceQuarantineVerdictDTO } from './PriceQuarantineVerdictDTO';
 /**
  * Товар в карантине.
@@ -40,18 +39,6 @@ export interface QuarantineOfferDTO {
      * @memberof QuarantineOfferDTO
      */
     offerId?: string;
-    /**
-     *
-     * @type {BasePriceDTO}
-     * @memberof QuarantineOfferDTO
-     */
-    currentPrice?: BasePriceDTO;
-    /**
-     *
-     * @type {BasePriceDTO}
-     * @memberof QuarantineOfferDTO
-     */
-    lastValidPrice?: BasePriceDTO;
     /**
      * Причины попадания товара в карантин.
      * @type {Array<PriceQuarantineVerdictDTO>}

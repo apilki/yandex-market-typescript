@@ -29,34 +29,6 @@ export interface GenerateUnitedNettingReportRequest {
      */
     businessId: number;
     /**
-     * {% note warning "Параметр устарел и будет отключен 12.10.2026." %}
-     *
-     * Вместо него используйте `dateFrom`.
-     *
-     * {% endnote %}
-     *
-     * Начало периода, включительно.
-     *
-     * @type {Date}
-     * @memberof GenerateUnitedNettingReportRequest
-     * @deprecated
-     */
-    dateTimeFrom?: Date;
-    /**
-     * {% note warning "Параметр устарел и будет отключен 12.10.2026." %}
-     *
-     * Вместо него используйте `dateTo`.
-     *
-     * {% endnote %}
-     *
-     * Конец периода, включительно. Максимальный период — 3 месяца.
-     *
-     * @type {Date}
-     * @memberof GenerateUnitedNettingReportRequest
-     * @deprecated
-     */
-    dateTimeTo?: Date;
-    /**
      * Начало периода, включительно.
      *
      * Формат даты: `ГГГГ-ММ-ДД`.

@@ -44,6 +44,8 @@
  *
  * * `SORTING` — обработка заказа.
  *
+ * * `ORDER_ASSEMBLY` — сборка и распределение заказов.
+ *
  * * `MIDDLE_MILE` — средняя миля.
  *
  * * `RETURN_PROCESSING` — обработка невыкупов и возвратов.
@@ -96,6 +98,7 @@ export const TariffType = {
     FF_XDOC_SUPPLY_BOX: 'FF_XDOC_SUPPLY_BOX',
     FF_XDOC_SUPPLY_PALLET: 'FF_XDOC_SUPPLY_PALLET',
     SORTING: 'SORTING',
+    ORDER_ASSEMBLY: 'ORDER_ASSEMBLY',
     MIDDLE_MILE: 'MIDDLE_MILE',
     RETURN_PROCESSING: 'RETURN_PROCESSING',
     EXPRESS_CANCELLED_BY_PARTNER: 'EXPRESS_CANCELLED_BY_PARTNER',

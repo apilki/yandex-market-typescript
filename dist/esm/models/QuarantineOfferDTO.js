@@ -11,7 +11,6 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { BasePriceDTOFromJSON, BasePriceDTOToJSON, } from './BasePriceDTO';
 import { PriceQuarantineVerdictDTOFromJSON, PriceQuarantineVerdictDTOToJSON, } from './PriceQuarantineVerdictDTO';
 /**
  * Check if a given object implements the QuarantineOfferDTO interface.
@@ -28,8 +27,6 @@ export function QuarantineOfferDTOFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'offerId': json['offerId'] == null ? undefined : json['offerId'],
-        'currentPrice': json['currentPrice'] == null ? undefined : BasePriceDTOFromJSON(json['currentPrice']),
-        'lastValidPrice': json['lastValidPrice'] == null ? undefined : BasePriceDTOFromJSON(json['lastValidPrice']),
         'verdicts': json['verdicts'] == null ? undefined : (json['verdicts'].map(PriceQuarantineVerdictDTOFromJSON)),
     };
 }
@@ -39,8 +36,6 @@ export function QuarantineOfferDTOToJSON(value) {
     }
     return {
         'offerId': value['offerId'],
-        'currentPrice': BasePriceDTOToJSON(value['currentPrice']),
-        'lastValidPrice': BasePriceDTOToJSON(value['lastValidPrice']),
         'verdicts': value['verdicts'] == null ? undefined : (value['verdicts'].map(PriceQuarantineVerdictDTOToJSON)),
     };
 }

@@ -17,7 +17,6 @@ exports.instanceOfQuarantineOfferDTO = instanceOfQuarantineOfferDTO;
 exports.QuarantineOfferDTOFromJSON = QuarantineOfferDTOFromJSON;
 exports.QuarantineOfferDTOFromJSONTyped = QuarantineOfferDTOFromJSONTyped;
 exports.QuarantineOfferDTOToJSON = QuarantineOfferDTOToJSON;
-const BasePriceDTO_1 = require("./BasePriceDTO");
 const PriceQuarantineVerdictDTO_1 = require("./PriceQuarantineVerdictDTO");
 /**
  * Check if a given object implements the QuarantineOfferDTO interface.
@@ -34,8 +33,6 @@ function QuarantineOfferDTOFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'offerId': json['offerId'] == null ? undefined : json['offerId'],
-        'currentPrice': json['currentPrice'] == null ? undefined : (0, BasePriceDTO_1.BasePriceDTOFromJSON)(json['currentPrice']),
-        'lastValidPrice': json['lastValidPrice'] == null ? undefined : (0, BasePriceDTO_1.BasePriceDTOFromJSON)(json['lastValidPrice']),
         'verdicts': json['verdicts'] == null ? undefined : (json['verdicts'].map(PriceQuarantineVerdictDTO_1.PriceQuarantineVerdictDTOFromJSON)),
     };
 }
@@ -45,8 +42,6 @@ function QuarantineOfferDTOToJSON(value) {
     }
     return {
         'offerId': value['offerId'],
-        'currentPrice': (0, BasePriceDTO_1.BasePriceDTOToJSON)(value['currentPrice']),
-        'lastValidPrice': (0, BasePriceDTO_1.BasePriceDTOToJSON)(value['lastValidPrice']),
         'verdicts': value['verdicts'] == null ? undefined : (value['verdicts'].map(PriceQuarantineVerdictDTO_1.PriceQuarantineVerdictDTOToJSON)),
     };
 }

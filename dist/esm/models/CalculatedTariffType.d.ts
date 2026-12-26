@@ -26,6 +26,8 @@
  *
  * * `SORTING` — обработка заказа.
  *
+ * * `ORDER_ASSEMBLY` — сборка и распределение заказов.
+ *
  * * `MIDDLE_MILE` — средняя миля.
  *
  * * `ITEM_BOOKING` — бронирование товара.
@@ -42,6 +44,7 @@ export declare const CalculatedTariffType: {
     readonly CROSSREGIONAL_DELIVERY: "CROSSREGIONAL_DELIVERY";
     readonly EXPRESS_DELIVERY: "EXPRESS_DELIVERY";
     readonly SORTING: "SORTING";
+    readonly ORDER_ASSEMBLY: "ORDER_ASSEMBLY";
     readonly MIDDLE_MILE: "MIDDLE_MILE";
     readonly ITEM_BOOKING: "ITEM_BOOKING";
 };

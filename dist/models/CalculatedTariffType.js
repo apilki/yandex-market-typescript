@@ -35,6 +35,8 @@ exports.CalculatedTariffTypeToJSON = CalculatedTariffTypeToJSON;
  *
  * * `SORTING` — обработка заказа.
  *
+ * * `ORDER_ASSEMBLY` — сборка и распределение заказов.
+ *
  * * `MIDDLE_MILE` — средняя миля.
  *
  * * `ITEM_BOOKING` — бронирование товара.
@@ -51,6 +53,7 @@ exports.CalculatedTariffType = {
     CROSSREGIONAL_DELIVERY: 'CROSSREGIONAL_DELIVERY',
     EXPRESS_DELIVERY: 'EXPRESS_DELIVERY',
     SORTING: 'SORTING',
+    ORDER_ASSEMBLY: 'ORDER_ASSEMBLY',
     MIDDLE_MILE: 'MIDDLE_MILE',
     ITEM_BOOKING: 'ITEM_BOOKING'
 };

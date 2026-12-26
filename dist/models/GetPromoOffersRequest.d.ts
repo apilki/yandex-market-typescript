@@ -10,7 +10,6 @@
  * Do not edit the class manually.
  */
 import type { PromoOfferParticipationStatusMultiFilterType } from './PromoOfferParticipationStatusMultiFilterType';
-import type { PromoOfferParticipationStatusFilterType } from './PromoOfferParticipationStatusFilterType';
 /**
  * Получение списка товаров, которые участвуют или могут участвовать в акции.
  * @export
@@ -23,12 +22,6 @@ export interface GetPromoOffersRequest {
      * @memberof GetPromoOffersRequest
      */
     promoId: string;
-    /**
-     *
-     * @type {PromoOfferParticipationStatusFilterType}
-     * @memberof GetPromoOffersRequest
-     */
-    statusType?: PromoOfferParticipationStatusFilterType;
     /**
      * Фильтр для товаров, которые могут участвовать в акции. Можно задать несколько значений.
      * @type {Set<PromoOfferParticipationStatusMultiFilterType>}

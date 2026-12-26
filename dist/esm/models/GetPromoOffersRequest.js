@@ -12,7 +12,6 @@
  * Do not edit the class manually.
  */
 import { PromoOfferParticipationStatusMultiFilterTypeFromJSON, PromoOfferParticipationStatusMultiFilterTypeToJSON, } from './PromoOfferParticipationStatusMultiFilterType';
-import { PromoOfferParticipationStatusFilterTypeFromJSON, PromoOfferParticipationStatusFilterTypeToJSON, } from './PromoOfferParticipationStatusFilterType';
 /**
  * Check if a given object implements the GetPromoOffersRequest interface.
  */
@@ -30,7 +29,6 @@ export function GetPromoOffersRequestFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'promoId': json['promoId'],
-        'statusType': json['statusType'] == null ? undefined : PromoOfferParticipationStatusFilterTypeFromJSON(json['statusType']),
         'statuses': json['statuses'] == null ? undefined : (new Set(json['statuses'].map(PromoOfferParticipationStatusMultiFilterTypeFromJSON))),
     };
 }
@@ -40,7 +38,6 @@ export function GetPromoOffersRequestToJSON(value) {
     }
     return {
         'promoId': value['promoId'],
-        'statusType': PromoOfferParticipationStatusFilterTypeToJSON(value['statusType']),
         'statuses': value['statuses'] == null ? undefined : (Array.from(value['statuses']).map(PromoOfferParticipationStatusMultiFilterTypeToJSON)),
     };
 }

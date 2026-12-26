@@ -43,7 +43,6 @@ function TariffDTOFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'type': (0, TariffType_1.TariffTypeFromJSON)(json['type']),
-        'percent': json['percent'] == null ? undefined : json['percent'],
         'amount': json['amount'],
         'currency': (0, CurrencyType_1.CurrencyTypeFromJSON)(json['currency']),
         'parameters': (json['parameters'].map(TariffParameterDTO_1.TariffParameterDTOFromJSON)),
@@ -55,7 +54,6 @@ function TariffDTOToJSON(value) {
     }
     return {
         'type': (0, TariffType_1.TariffTypeToJSON)(value['type']),
-        'percent': value['percent'],
         'amount': value['amount'],
         'currency': (0, CurrencyType_1.CurrencyTypeToJSON)(value['currency']),
         'parameters': (value['parameters'].map(TariffParameterDTO_1.TariffParameterDTOToJSON)),

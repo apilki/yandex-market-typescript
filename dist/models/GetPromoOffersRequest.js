@@ -18,7 +18,6 @@ exports.GetPromoOffersRequestFromJSON = GetPromoOffersRequestFromJSON;
 exports.GetPromoOffersRequestFromJSONTyped = GetPromoOffersRequestFromJSONTyped;
 exports.GetPromoOffersRequestToJSON = GetPromoOffersRequestToJSON;
 const PromoOfferParticipationStatusMultiFilterType_1 = require("./PromoOfferParticipationStatusMultiFilterType");
-const PromoOfferParticipationStatusFilterType_1 = require("./PromoOfferParticipationStatusFilterType");
 /**
  * Check if a given object implements the GetPromoOffersRequest interface.
  */
@@ -36,7 +35,6 @@ function GetPromoOffersRequestFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'promoId': json['promoId'],
-        'statusType': json['statusType'] == null ? undefined : (0, PromoOfferParticipationStatusFilterType_1.PromoOfferParticipationStatusFilterTypeFromJSON)(json['statusType']),
         'statuses': json['statuses'] == null ? undefined : (new Set(json['statuses'].map(PromoOfferParticipationStatusMultiFilterType_1.PromoOfferParticipationStatusMultiFilterTypeFromJSON))),
     };
 }
@@ -46,7 +44,6 @@ function GetPromoOffersRequestToJSON(value) {
     }
     return {
         'promoId': value['promoId'],
-        'statusType': (0, PromoOfferParticipationStatusFilterType_1.PromoOfferParticipationStatusFilterTypeToJSON)(value['statusType']),
         'statuses': value['statuses'] == null ? undefined : (Array.from(value['statuses']).map(PromoOfferParticipationStatusMultiFilterType_1.PromoOfferParticipationStatusMultiFilterTypeToJSON)),
     };
 }

@@ -622,7 +622,6 @@ __exportStar(require("./PromoOfferAutoParticipatingDetailsDTO"), exports);
 __exportStar(require("./PromoOfferBestPriceLevelsDTO"), exports);
 __exportStar(require("./PromoOfferDiscountParamsDTO"), exports);
 __exportStar(require("./PromoOfferParamsDTO"), exports);
-__exportStar(require("./PromoOfferParticipationStatusFilterType"), exports);
 __exportStar(require("./PromoOfferParticipationStatusMultiFilterType"), exports);
 __exportStar(require("./PromoOfferParticipationStatusType"), exports);
 __exportStar(require("./PromoOfferUpdateWarningCodeType"), exports);

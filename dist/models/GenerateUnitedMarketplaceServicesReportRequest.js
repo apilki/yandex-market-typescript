@@ -35,8 +35,6 @@ function GenerateUnitedMarketplaceServicesReportRequestFromJSONTyped(json, ignor
     }
     return {
         'businessId': json['businessId'],
-        'dateTimeFrom': json['dateTimeFrom'] == null ? undefined : (new Date(json['dateTimeFrom'])),
-        'dateTimeTo': json['dateTimeTo'] == null ? undefined : (new Date(json['dateTimeTo'])),
         'dateFrom': json['dateFrom'] == null ? undefined : (new Date(json['dateFrom'])),
         'dateTo': json['dateTo'] == null ? undefined : (new Date(json['dateTo'])),
         'yearFrom': json['yearFrom'] == null ? undefined : json['yearFrom'],
@@ -54,8 +52,6 @@ function GenerateUnitedMarketplaceServicesReportRequestToJSON(value) {
     }
     return {
         'businessId': value['businessId'],
-        'dateTimeFrom': value['dateTimeFrom'] == null ? undefined : ((value['dateTimeFrom']).toISOString()),
-        'dateTimeTo': value['dateTimeTo'] == null ? undefined : ((value['dateTimeTo']).toISOString()),
         'dateFrom': value['dateFrom'] == null ? undefined : ((value['dateFrom']).toISOString().substring(0, 10)),
         'dateTo': value['dateTo'] == null ? undefined : ((value['dateTo']).toISOString().substring(0, 10)),
         'yearFrom': value['yearFrom'],

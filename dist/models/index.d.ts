@@ -604,7 +604,6 @@ export * from './PromoOfferAutoParticipatingDetailsDTO';
 export * from './PromoOfferBestPriceLevelsDTO';
 export * from './PromoOfferDiscountParamsDTO';
 export * from './PromoOfferParamsDTO';
-export * from './PromoOfferParticipationStatusFilterType';
 export * from './PromoOfferParticipationStatusMultiFilterType';
 export * from './PromoOfferParticipationStatusType';
 export * from './PromoOfferUpdateWarningCodeType';
